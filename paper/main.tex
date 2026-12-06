@@ -326,7 +326,7 @@ Although \eqref{eq:split} divides by $p$, $(P-2I)D^{\kJ}$ is an integer matrix v
 $\Q$ and hence over every commutative ring (Remark~\ref{rem:scope}(i)). The proof covers $s=a$:
 then $h\le\eta$ for every $h$, and only Lemma~\ref{lem:level} is used.
 
-\section{The lower bound}\label{sec:lower}
+\section{The lower bound and the minimal polynomial}\label{sec:lower}
 
 In Lemma~\ref{lem:digits} and Theorem~\ref{thm:witness} we assume $s<a$, i.e.\
 $c\not\equiv0\pmod N$; the case $s=a$ is Proposition~\ref{prop:czero}.
@@ -448,8 +448,8 @@ We compute $T(P)\chi_\xi$ for a frequency $\xi$ with $v_p(\xi)=a-a'$. For every 
 $X_\gamma\chi_\theta=\exp(2\pi i\theta\gamma/N)\,\chi_{m\theta}$, so
 $\Psi_j(t)\chi_\theta$ is a multiple of $\chi_{m^j\theta}$ and
 $\Psi_1(t)\chi_\theta=G_t(\theta c)\,\chi_{m\theta}$. The character $\chi_{m^j\xi}$ lies in
-$V_{a'-je}$. Applying the factors of $T(P)$ in the order $i=0,1,\dots,I-1$, and using
-$P^{L_{g_i}}-I=\sum_{j\ge1}\Psi_j(L_{g_i})$ on $V_{g_i}$, we get by induction
+$V_{a'-je}\otimes\C$. Applying the factors of $T(P)$ in the order $i=0,1,\dots,I-1$, and using
+$P^{L_{g_i}}-I=\sum_{j\ge1}\Psi_j(L_{g_i})$ on $V_{g_i}\otimes\C$, we get by induction
 \[
   T(P)\chi_\xi=G\,\chi_{\eta}+\sum_{j>I}\alpha_j\,\chi_{m^j\xi},\qquad
   \eta=m^I\xi,\qquad G=\prod_{i=0}^{I-1}G_{L_{g_i}}(m^i\xi c),
@@ -622,7 +622,8 @@ the literature in Section~\ref{sec:related}. The sources are in the directory \t
 accompanying repository, with a table matching each statement to its formal counterpart. They
 use no axioms beyond the three standard ones of Lean's classical logic, and the numerical
 examples are checked by computation in the kernel. Three points differ from the text. First,
-$w$ is replaced by $\min(w,a)$, which is all that the statements use, and
+$d$, $m$, $c$ are taken in $\mathbb N$, which loses nothing since only their residues modulo $N$
+matter, $w$ is replaced by $\min(w,a)$, which is all that the statements use, and
 Theorems~\ref{thm:J}, \ref{thm:jordan} and~\ref{thm:minpoly} are proved for every prime $p$ under
 the hypothesis ``$L_b=pL_{b-1}$ for $w<b\le a$, or $c\equiv0\pmod N$'', which is then verified
 for odd $p$ and for $p=2$, $d\equiv1\pmod4$ (Lemma~\ref{lem:lte}, Remark~\ref{rem:scope}(iii)).
@@ -848,7 +849,7 @@ Script & Check & Result\\
 \texttt{literature\_checks.py} & Matthews' matrix and closed form; restart for $a\le4$; FMR chain, $k\le6$ & all pass\\
 \bottomrule
 \end{tabular}
-\caption{Exact checks. Every count (cases, runs, sets or checks, as labelled) has zero failures.}\label{tab:checks}
+\caption{Exact checks. Every count (cases, runs, sets, polynomials or checks, as labelled) has zero failures.}\label{tab:checks}
 \end{table}
 
 \begin{table}[ht]
