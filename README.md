@@ -97,8 +97,8 @@ In the code, `kJ` (or `k_J`) denotes the index $\kappa$ of the paper, `C` the ga
 
 ## License
 
-Code: MIT (see `LICENSE`). The paper is © 2026 Isak Paulo de Andrade Ruas; its license is the one chosen at arXiv
-submission.
+Code: MIT (see `LICENSE`). The paper (`paper/`) is © 2026 Isak Paulo de Andrade Ruas and is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Citation
 

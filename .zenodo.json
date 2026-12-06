@@ -1,0 +1,29 @@
+{
+  "title": "Largest Jordan blocks of affine random walks modulo prime powers: paper, exact-arithmetic checks and Lean 4 formalization",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {"name": "Ruas, Isak Paulo de Andrade"}
+  ],
+  "description": "<p>Paper, verification code and formal proofs for <em>Largest Jordan blocks of affine random walks modulo prime powers</em> by Isak Paulo de Andrade Ruas.</p><p>Let p be an odd prime, p ∤ d, p | m, and let Q be the random walk on Z/p^a that moves r to d^{-1}r or to d^{-1}(mr+c), each with probability 1/2 (for d = 2 these are the residue chains of generalized Collatz maps). With P = 2Q and L = ord_{p^a}(d), the least k with (P − 2I)(P^L − I)^k = 0 is κ = ⌈min(a, w+s)/e⌉, where e = min(v_p(m), a), s = min(v_p(c), a) and w = v_p(d^{ord_p d} − 1). The paper also determines the minimal polynomial of P, hence the largest Jordan block at every eigenvalue and a diagonalizability criterion; the Collatz chain modulo 3^a is diagonalizable for every a and satisfies an exact restart identity.</p><p>Contents: the paper (<code>paper/main.pdf</code>, <code>paper/main.tex</code>), exact-arithmetic Python checkers and certification data (<code>code/</code>, <code>data/</code>), and a complete Lean 4 + Mathlib formalization of the results (<code>lean/</code>).</p><p>Code is released under the MIT license; the paper is licensed under CC BY 4.0.</p>",
+  "keywords": [
+    "affine random walk",
+    "Jordan block",
+    "minimal polynomial",
+    "lifting the exponent",
+    "Collatz map",
+    "Markov chain",
+    "Wieferich prime",
+    "Lean 4",
+    "Mathlib",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/isakruas/affine-walk-jordan-blocks",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
