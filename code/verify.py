@@ -28,9 +28,15 @@ Checks:
   [9] p = 2 (Remark 5.4(iii)): index = k_J for d = 1 mod 4, index >= k_J always;
  [10] weighted characteristic polynomial (Remark 5.4(ii));
  [11] Collatz: pi is the law of Syrac(Z/3^a), a = 2, 3; the corrected Tao congruence;
- [12] multi-branch upper bound (Proposition 6.1) on seeded random maps satisfying (S).
+ [12] multi-branch upper bound (Proposition 6.1) on seeded random maps satisfying (S);
+ [13] the minimal polynomial of Theorem 4.5, (x - W) prod_i (x^{L_{g_i}} - w0^{L_{g_i}}): it
+      annihilates P and, for every n | L, stops doing so when one factor Phi_n is removed
+      (also c = 0, m = 0, d = +-1, weights, and p = 2 with d = 1 mod 4 or c = 0).
+ [14] the two examples modulo 9 of the Introduction: Collatz (d = 2) and d = 10, m = 3, c = 1
+      (invariants, index, minimal and characteristic polynomials, rows of P^6 - I,
+      (P - I)^2 f = f(4), Jordan blocks at 1 from ranks).
 
-Run: python3 code/verify.py   (about 6 s)
+Run: python3 code/verify.py   (about 15 s)
 """
 import random
 import sys
@@ -502,6 +508,202 @@ def test_multi_upper(seed=20261203, count=40):
     print(f"  {n} random (S)-maps, index <= k*")
 
 
+# ---------------------------------------------------------------- minimal polynomial
+def pdiv(A, B):
+    """Exact division of integer polynomials (coefficient lists, low to high; B monic)."""
+    A = A[:]
+    Q = [0] * (len(A) - len(B) + 1)
+    for i in range(len(A) - len(B), -1, -1):
+        q = A[i + len(B) - 1]
+        Q[i] = q
+        for j, y in enumerate(B):
+            A[i + j] -= q * y
+    assert not any(A)
+    return Q
+
+
+_CYCLO = {}
+
+
+def cyclo(n):
+    if n not in _CYCLO:
+        P = [-1] + [0] * (n - 1) + [1]
+        for k in range(1, n):
+            if n % k == 0:
+                P = pdiv(P, cyclo(k))
+        _CYCLO[n] = P
+    return _CYCLO[n]
+
+
+def minpoly_defect(p, a, d, m, c, w0=1, w1=1):
+    """None if (x - W) prod_{i=0}^{K} (x^{L_{g_i}} - w0^{L_{g_i}}) is the minimal polynomial of
+    P_w (g_0 = a, g_i = a' - i e, a' = min(a, w + s)); otherwise a description of the failure.
+    Polynomials in P are applied to every basis vector by Horner's rule (exact integers)."""
+    N = p ** a
+    mp = maps(p, a, d, [(w0, 1, 0), (w1, m, c)])
+    Q = params(p, a, d, m, c)
+    wa = Q["wa"] if pow(d, Q["L1"], N) != 1 else 2 * a  # d^{L1} = 1 mod N: w >= a, treat as infinite
+    ap = min(a, wa + Q["s"])
+    Ls = [Q["L"]] + [order(d, p ** (ap - i * Q["e"])) if ap - i * Q["e"] >= 1 else None
+                     for i in range(1, Q["kJ"])]
+    assert None not in Ls
+    basis = [[int(i == j) for j in range(N)] for i in range(N)]
+
+    def horner(poly, f):
+        res = [0] * N
+        for co in reversed(poly):
+            res = apply_vec(res, mp)
+            if co:
+                res = [x + co * y for x, y in zip(res, f)]
+        return res
+
+    def annihilates(polys):
+        for f in basis:
+            g = f
+            for q in polys:
+                g = horner(q, g)
+            if any(g):
+                return False
+        return True
+
+    def binom(M):
+        return [-(w0 ** M)] + [0] * (M - 1) + [1]
+
+    if not annihilates([[-(w0 + w1), 1]] + [binom(M) for M in Ls]):
+        return "the product does not annihilate P"
+    for n in range(1, Ls[0] + 1):
+        if Ls[0] % n:
+            continue
+        phi = cyclo(n)
+        phi = [co * w0 ** (len(phi) - 1 - i) for i, co in enumerate(phi)]  # w0^deg Phi_n(x / w0)
+        idx = next(i for i, M in enumerate(Ls) if M % n == 0)
+        red = [[-(w0 + w1), 1]] + [pdiv(binom(M), phi) if i == idx else binom(M) for i, M in enumerate(Ls)]
+        if annihilates(red):
+            return f"still annihilates after removing one factor Phi_{n}"
+    return None
+
+
+def test_minpoly(seed=20261205):
+    """Theorem 4.5 (and its weighted and p = 2 versions in Remark 5.4)."""
+    print("[13] minimal polynomial (Theorem 4.5)")
+    R = random.Random(seed)
+    cases = [(3, 2, 8, 3, 1), (3, 3, 8, 3, 1), (3, 3, 26, 3, 1), (3, 4, 26, 3, 1), (3, 4, 26, 9, 1),
+             (3, 4, 2, 3, 27), (3, 3, 2, 3, 9), (3, 3, 10, 3, 3), (3, 3, 2, 3, 1), (3, 3, 1, 3, 1),
+             (3, 3, 26, 3, 0), (3, 2, 8, 0, 3), (5, 2, 6, 5, 1), (5, 2, 7, 5, 5), (7, 2, 8, 7, 1),
+             (7, 2, 18, 7, 0)]
+    for p, a in ((3, 2), (3, 3), (5, 2)):
+        N = p ** a
+        for _ in range(25):
+            d = R.choice([x for x in range(1, N) if x % p])
+            m = p ** R.randint(1, a) * R.randint(1, p - 1) % N
+            c = R.choice([0, 1, 2, p, p * p % N, R.randrange(N)])
+            cases.append((p, a, d, m, c))
+    n = 0
+    for t in cases:
+        r = minpoly_defect(*t)
+        check(r is None, f"minimal polynomial {t}: {r}")
+        n += 1
+    nw = 0
+    for t in [(3, 2, 8, 3, 1), (3, 3, 8, 3, 1), (3, 3, 2, 3, 9), (5, 2, 6, 5, 1)]:
+        for w0, w1 in ((2, 3), (1, 2), (3, -1)):
+            r = minpoly_defect(*t, w0=w0, w1=w1)
+            check(r is None, f"weighted minimal polynomial {t} {w0, w1}: {r}")
+            nw += 1
+    n2 = 0
+    for a in (2, 3, 4):
+        N = 2 ** a
+        for d in range(1, N, 2):
+            for m in sorted({0, 2, 4 % N, 6 % N}):
+                for c in (0, 1, 2):
+                    if d % 4 == 1 or c == 0:
+                        r = minpoly_defect(2, a, d, m, c)
+                        check(r is None, f"minimal polynomial p=2 {a, d, m, c}: {r}")
+                        n2 += 1
+    print(f"  {n} cases, {nw} weighted, {n2} with p = 2")
+
+
+# ---------------------------------------------------------------- the examples modulo 9
+def test_intro_examples():
+    """Section 1, examples modulo 9: (p,a,d,m,c) = (3,2,2,3,1) and (3,2,10,3,1)."""
+    print("[14] the two examples modulo 9 (Introduction)")
+    N = 9
+    I = [[int(i == j) for j in range(N)] for i in range(N)]
+
+    def mat(d, m, c):
+        return left_P(I, maps(3, 2, d, [(1, 1, 0), (1, m, c)]))
+
+    def mul(A, B):
+        return [[sum(A[i][k] * B[k][j] for k in range(N)) for j in range(N)] for i in range(N)]
+
+    def ev(poly, P):  # poly: integer coefficients, highest degree first (Horner)
+        R = [[0] * N for _ in range(N)]
+        for co in poly:
+            R = mul(R, P)
+            R = [[x + co * I[i][j] for j, x in enumerate(row)] for i, row in enumerate(R)]
+        return R
+
+    def prod(*fs):
+        out = [1]
+        for f in fs:
+            out = polymul(out, f)
+        return out
+
+    def rank(A):
+        A = [[Fraction(x) for x in row] for row in A]
+        r = 0
+        for col in range(N):
+            piv = next((i for i in range(r, N) if A[i][col]), None)
+            if piv is None:
+                continue
+            A[r], A[piv] = A[piv], A[r]
+            for i in range(N):
+                if i != r and A[i][col]:
+                    q = A[i][col] / A[r][col]
+                    A[i] = [x - q * y for x, y in zip(A[i], A[r])]
+            r += 1
+        return r
+
+    def minpoly_ok(P, factors):
+        """prod(factors) annihilates P and no product with one factor removed does."""
+        if any(map(any, ev(prod(*factors), P))):
+            return False
+        return all(any(map(any, ev(prod(*(factors[:i] + factors[i + 1:])), P)))
+                   for i in range(len(factors)))
+
+    X2, X1, P1, P2, P3, P6 = [1, -2], [1, -1], [1, 1], [1, 1, 1], [1, -1, 1], [1, 0, 0, 0, 0, 0, -1]
+    # (i) Collatz modulo 9
+    Q = params(3, 2, 2, 3, 1)
+    check(pow(2, -1, N) == 5 and (Q["e"], Q["s"], Q["L1"], Q["wa"], Q["L"], Q["kJ"]) == (1, 0, 2, 1, 6, 1),
+          "Collatz mod 9: invariants")
+    P = mat(2, 3, 1)
+    check(all(P[r] == [int(j == 5 * r % N) + int(j == 5 * (3 * r + 1) % N) for j in range(N)]
+              for r in range(N)), "Collatz mod 9: (Pf)(r) = f(5r) + f(5(3r+1))")
+    check(exact_index(3, 2, 2, [(1, 1, 0), (1, 3, 1)]) == 1, "Collatz mod 9: index")
+    D = ev(P6, P)
+    check(all(row == [0, 8, 16, 0, 11, 4, 0, 2, 22] for row in D), "Collatz mod 9: rows of P^6 - I")
+    check(not any(map(any, ev(prod(X2, P6), P))), "Collatz mod 9: (P - 2I)(P^6 - I) != 0")
+    check(minpoly_ok(P, [X2, X1, P1, P2, P3]), "Collatz mod 9: minimal polynomial")
+    check(charpoly_frac(P) == prod(X2, [1, 0, -1], P6), "Collatz mod 9: characteristic polynomial")
+    check(rank(D) == 1 and rank(ev(X1, P)) == 9 - 2, "Collatz mod 9: diagonalizable at 1")
+    # (ii) d = 10, m = 3, c = 1 modulo 9
+    Q = params(3, 2, 10, 3, 1)
+    check(pow(10, -1, N) == 1 and (Q["e"], Q["s"], Q["L1"], Q["wa"], Q["L"], Q["kJ"]) == (1, 0, 1, 2, 1, 2),
+          "d = 10 mod 9: invariants")
+    P = mat(10, 3, 1)
+    D = ev(X1, P)
+    check(D == [[int(j == (3 * r + 1) % N) for j in range(N)] for r in range(N)], "d = 10: P - I = X_1")
+    check(exact_index(3, 2, 10, [(1, 1, 0), (1, 3, 1)]) == 2, "d = 10: index")
+    check(all(row == [int(j == 4) for j in range(N)] for row in mul(D, D)), "d = 10: (P - I)^2 f = f(4)")
+    check(any(map(any, ev(prod(X2, X1), P))) and not any(map(any, ev(prod(X2, X1, X1), P))),
+          "d = 10: (P - 2I)(P - I) != 0 = (P - 2I)(P - I)^2")
+    check(minpoly_ok(P, [X2, X1, X1]), "d = 10: minimal polynomial (x - 2)(x - 1)^2")
+    check(charpoly_frac(P) == prod(X2, *[X1] * 8), "d = 10: characteristic polynomial")
+    check((rank(D), rank(mul(D, D))) == (3, 1), "d = 10: ranks of P - I, (P - I)^2")
+    print("  Collatz mod 9: minpoly (x-2)(x^6-1), charpoly (x-2)(x^2-1)(x^6-1), rows of P^6 - I = 63 pi")
+    print("  d = 10 mod 9: minpoly (x-2)(x-1)^2, charpoly (x-2)(x-1)^8, (P - I)^2 f = f(4),"
+          " blocks at 1: 2 x 2, 4 x 1")
+
+
 def main():
     t = time.time()
     test_index()
@@ -516,6 +718,8 @@ def main():
     test_weighted_charpoly()
     test_syracuse()
     test_multi_upper()
+    test_minpoly()
+    test_intro_examples()
     dt = time.time() - t
     if FAIL:
         print(f"FAILED: {len(FAIL)} checks ({dt:.1f} s)")

@@ -1,0 +1,13 @@
+name = "affine-walk"
+version = "0.1.0"
+defaultTargets = ["AffineWalk"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "AffineWalk"
+globs = ["AffineWalk", "AffineWalk.+"]
+leanOptions = { warningAsError = true }

@@ -8,12 +8,10 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\newtheorem{observation}[theorem]{Observation}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{question}[theorem]{Question}
 
@@ -42,17 +40,19 @@ $\Z/p^a\Z$ that moves $r$ to $d^{-1}r$ or to $d^{-1}(mr+c)$, each with probabili
 For $d=2$ and $m+c$ even this is the residue chain modulo $p^a$ of the generalized Collatz map
 $x\mapsto x/2$, $(mx+c)/2$; for $(m,c)=(3,1)$ it is the Collatz chain. Put $P=2Q$ and
 $L=\ord_{p^a}(d)$. We prove that the least $k$ with $(P-2I)(P^L-I)^k=0$ is
-$\lceil \min(a,\,w+s)/e\rceil$, where $e=\min(v_p(m),a)$, $s=\min(v_p(c),a)$ and
-$w=v_p(d^{\ord_p d}-1)$ is a lifting-the-exponent defect; this holds for every $c$. Together
-with the characteristic polynomial, which extends Pratiher's computation for the Collatz chain,
-this gives the size of the largest Jordan block of $P$ and an exact criterion for
-diagonalizability. The Collatz chain modulo $3^a$ is diagonalizable for every $a$, and
+$\kappa=\lceil \min(a,\,w+s)/e\rceil$, where $e=\min(v_p(m),a)$, $s=\min(v_p(c),a)$ and
+$w=v_p(d^{\ord_p d}-1)$ is a lifting-the-exponent defect; this holds for every $c$. We then
+determine the minimal polynomial of $P$: with $a'=\min(a,w+s)$, it
+is $(x-2)(x^L-1)\prod_{i=1}^{\kappa-1}(x^{\ell_i}-1)$, where $\ell_i=\ord_{p^{a'-ie}}(d)$. So
+the largest Jordan block of $P$ has size $\kappa$, it occurs at every eigenvalue that is a root of
+unity of order prime to $p$, and $P$ is diagonalizable if and only if $\kappa=1$. The characteristic polynomial
+extends Pratiher's computation for the Collatz chain. The Collatz chain modulo $3^a$ is diagonalizable for every $a$, and
 satisfies the exact restart identity
 $Q^L=2^{-L}I+(1-2^{-L})\one\pi^{\mathsf T}$ with $L=\varphi(3^a)$ and stationary law $\pi$, an operator form of Tao's
 result that $(2^L-1)\pi$ is an integer vector. For $x\mapsto x/2$, $(px+1)/2$, the chain is
 diagonalizable modulo every $p^a$ if and only if $p$ is not a base-$2$ Wieferich prime. With several contracting branches we
 prove an upper bound under a valuation condition on the branches, and show that the index then depends on the
-shifts.
+shifts. All results are formalized in Lean~4 with Mathlib.
 \end{abstract}
 
 \maketitle
@@ -71,8 +71,7 @@ $r\mapsto\lambda(mr+c)$, each with probability $\tfrac12$. When $d=2$ and $m+c$ 
 the residue chain modulo $p^a$ of the generalized Collatz map $x\mapsto x/2$ ($x$ even),
 $x\mapsto(mx+c)/2$ ($x$ odd) \cite{Lag85}: the parity of a uniform integer is independent of its
 residue modulo $p^a$. For $(p,d,m,c)=(3,2,3,1)$ it is the Collatz chain modulo $3^a$, and $Q$ is
-the matrix $Q_T(3^a)$ of Matthews \cite{Mat} for the Collatz map $T$ (we checked this entrywise for
-$a\le3$). For $d\ne2$ the walk is not the residue chain of a generalized Collatz map, which with
+the matrix $Q_T(3^a)$ of Matthews \cite{Mat} for the Collatz map $T$, for every $a$. For $d\ne2$ the walk is not the residue chain of a generalized Collatz map, which with
 divisor $d$ has $d$ branches \cite{Mat,Ven}; such chains are the multi-branch walks of
 Section~\ref{sec:multi}.
 
@@ -102,18 +101,49 @@ We call the least $k\ge1$ with $(P-2I)(P^L-I)^k=0$ the \emph{index} of $P$, and 
 word for the weighted and multi-branch operators below. The upper bound $(P-2I)D^{\kJ}=0$ is an identity of integer matrices and hence holds over every
 commutative ring (Remark~\ref{rem:scope}).
 
-\begin{theorem}[Largest Jordan block]\label{thm:jordan}
+\begin{theorem}[Minimal polynomial and Jordan blocks]\label{thm:jordan}
 Over $\C$:
 \begin{enumerate}
 \item the characteristic polynomial is
   $\displaystyle \det(xI-P)=(x-2)\prod_{j=1}^{a}(x^{L_j}-1)^{\varphi(p^j)/L_j}$;
 \item the eigenvalue $2$ is simple with eigenvector $\one$, every other eigenvalue is an
   $L$-th root of unity, and every $L$-th root of unity occurs;
-\item the minimal polynomial is $(x-2)\prod_{n\mid L}\Phi_n(x)^{\mu_n}$ with
-  $1\le \mu_n\le\kJ$ and $\max_n \mu_n=\kJ$; so the largest Jordan block of $P$ has size $\kJ$;
+\item with $a'=\min(a,w+s)$, the minimal polynomial is
+  \[
+    (x-2)\,(x^{L}-1)\prod_{i=1}^{\kJ-1}\bigl(x^{L_{a'-ie}}-1\bigr)
+    \;=\;(x-2)\prod_{n\mid L}\Phi_n(x)^{\mu_n},\qquad
+    \mu_n=1+\Bigl\lfloor\frac{\max(0,\,a'-h_n)}{e}\Bigr\rfloor,
+  \]
+  where $h_n=\min\{h\ge1:\ n\mid L_h\}$; so the largest Jordan block at an eigenvalue of order
+  $n$ has size $\mu_n$. In particular $\mu_n=\kJ$ for every $n\mid L_1$, and the largest Jordan
+  block of $P$ has size $\kJ$;
 \item $P$ is diagonalizable iff $\kJ=1$ iff $e=a$ or $w+s\le e$.
 \end{enumerate}
 \end{theorem}
+
+\subsection*{Two examples modulo \texorpdfstring{$9$}{9}} Take $p=3$, $a=2$, $m=3$ and $c=1$, so that $e=1$ and
+$s=0$. For $d=2$ this is the Collatz chain modulo $9$: $\lambda=5$,
+$(Pf)(r)=f(5r)+f(5(3r+1))$, $L_1=2$, $L=6$ and $w=v_3(2^2-1)=1$, so
+$\kJ=\lceil\min(2,1)/1\rceil=1$. By Theorems~\ref{thm:J} and~\ref{thm:jordan},
+$(P-2I)(P^6-I)=0$, the characteristic polynomial is $(x-2)(x^2-1)(x^6-1)$, the minimal
+polynomial is $(x-2)(x^6-1)$, and $P$ is diagonalizable. In fact $P^6-I$ has rank one: each of
+its rows is $63\pi^{\mathsf T}=(0,8,16,0,11,4,0,2,22)$, where $\pi$ is the stationary law
+(Corollary~\ref{cor:collatz}).
+
+Now keep $m=3$, $c=1$ and take $d=10$. Then $\lambda=1$, $L=L_1=1$ and
+$(Pf)(r)=f(r)+f(3r+1)$; still $e=1$ and $s=0$, but $w=v_3(10-1)=2$, so
+$\kJ=\lceil\min(2,2)/1\rceil=2$. Everything can be seen by hand: $D=P-I$ is given by
+$(Df)(r)=f(3r+1)$, a function of $r\bmod3$, and $(D^2f)(r)=f(9r+4)=f(4)$ is constant, so
+$(P-2I)D^2=0$. For $f=\one_{\{1\}}$, $Df$ is the indicator of $3\Z/9\Z$ and
+$((P-2I)Df)(0)=-1$, so $(P-2I)D\ne0$. Accordingly Theorem~\ref{thm:jordan}(3), with $a'=2$ and
+$L_{a'-e}=L_1=1$, gives the minimal polynomial $(x-2)(x-1)^2$, while the characteristic
+polynomial is $(x-2)(x-1)^8$. As $D$ has rank $3$ and $D^2$ has rank $1$, the eigenvalue $1$
+carries two Jordan blocks of size $2$ and four of size $1$.
+
+Of the three quantities $e$, $s$, $w$ that determine $\kJ$, only the lifting-the-exponent defect
+$w$ has changed: $2^2\not\equiv1$ but $10\equiv1\pmod 9$. This is the dichotomy of
+Corollary~\ref{cor:wief} for $e=1$, $s=0$, $a=2$: $P$ is diagonalizable iff
+$3\mid\ord_9(d)$, and $\ord_9(2)=6$ while $\ord_9(10)=1$.
 
 \subsection*{Motivation} All eigenvalues of the stochastic matrix $Q$ other than $1$ have modulus
 exactly $\tfrac12$ (Theorem~\ref{thm:jordan}), so the spectral gap is $\tfrac12$ whatever $a$ is.
@@ -136,26 +166,30 @@ is due to Pratiher \cite[Thm.~5.1]{Pra}, who also identifies $\pi$ with the law 
 random variable \cite[Prop.~4.2]{Pra}; the integrality of $(2^L-1)\pi$ is due to Tao \cite{TaoB}.
 Proposition~\ref{prop:charpoly} extends Pratiher's computation to all parameters, with a
 self-contained proof. New here are the index formula and its sharpness with an explicit witness
-(Theorems~\ref{thm:J} and~\ref{thm:witness}), the largest Jordan block and the diagonalizability
-criterion (Theorem~\ref{thm:jordan}), the restart identity for $a\ge2$
+(Theorems~\ref{thm:J} and~\ref{thm:witness}), the minimal polynomial, hence the largest Jordan
+block at every eigenvalue and the diagonalizability criterion (Theorems~\ref{thm:jordan}
+and~\ref{thm:minpoly}), the restart identity for $a\ge2$
 (Corollaries~\ref{cor:restart} and~\ref{cor:collatz}), and the role of the lifting-the-exponent
 defect (Corollary~\ref{cor:wief}). Section~\ref{sec:related} compares with the literature in
 detail.
 
 \subsection*{Organization} Section~\ref{sec:upper} proves the upper bound and
-Section~\ref{sec:lower} the lower bound. Section~\ref{sec:cons} draws the consequences: the
+Section~\ref{sec:lower} the lower bound and the minimal polynomial
+(Theorem~\ref{thm:minpoly}). Section~\ref{sec:cons} draws the consequences: the
 restart criterion (Corollary~\ref{cor:restart}), the Collatz case (Corollary~\ref{cor:collatz}),
 the lifting-the-exponent case (Corollary~\ref{cor:wief}), weights, other rings and $p=2$
-(Remark~\ref{rem:scope}), and a conjecture on all Jordan exponents.
+(Remark~\ref{rem:scope}), and the Jordan exponents (Corollary~\ref{cor:exponents}).
 Section~\ref{sec:multi} treats several contracting branches, where the shifts matter.
 Appendix~\ref{sec:checks} lists the exact computations.
 
-\subsection*{Verification} All proofs are given in full. Statements supported only by computation
-are labelled \emph{Conjecture} or \emph{Observation}. Every proved statement was also checked
-against exact computations (Appendix~\ref{sec:checks}). The upper bound (Section~\ref{sec:upper})
+\subsection*{Verification} All proofs are given in full. The explicit examples and
+counterexamples were found and checked by exact computation, and every proved statement was also
+checked against exact computations (Appendix~\ref{sec:checks}). The upper bound (Section~\ref{sec:upper})
 and the lower bound for $s<a$ (Lemma~\ref{lem:digits}, Theorem~\ref{thm:witness}) were each
 re-derived independently, and each is tested by two exact-arithmetic checkers that share no code;
-the other arguments were checked by exact computation only.
+the other arguments, including the proof of Theorem~\ref{thm:minpoly}, were checked by exact
+computation. In addition, all the results are formalized in Lean~4 with Mathlib; see the end of
+Section~\ref{sec:cons}.
 
 \section{Preliminaries}
 
@@ -367,30 +401,98 @@ $m^K\xi\not\equiv0\pmod N$),
 so $(P-2I)D^K(\operatorname{Re}\chi_\xi)\ne0$.
 \end{proof}
 
+For $z\in\Z/N$ and $M\ge1$ put
+$G_M(z)=\sum_{t=0}^{M-1}\exp\bigl(2\pi i\,z\,d^{\,t}/N\bigr)$; so $G_M(0)=M$.
+
+\begin{lemma}[Gauss periods]\label{lem:gauss}
+Let $p$ be any prime, let $1\le b\le\min(w,a)$, let $z\in\Z/N$ with $v_p(z)=a-b$, and let $M\ge1$
+be a multiple of $L_1$. Then $G_M(z)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Write $z=p^{a-b}z'$ with $p\nmid z'$ and $\zeta_b=\exp(2\pi i/p^b)$, so the $t$-th term is
+$\zeta_b^{\,z'd^t}$, which depends only on $d^t\bmod p^b$. Since $b\le w$, the group
+$\Delta_b=\langle d\bmod p^b\rangle$ has $L_1$ elements (Lemma~\ref{lem:lte}; for $p=2$ it is
+trivial), and $t\mapsto d^t$ runs $M/L_1$ times through it. Hence
+$G_M(z)=(M/L_1)\sum_{y\in\Delta_b}\zeta_b^{\,z'y}$. In $\Z[\zeta_b]$ every power of $\zeta_b$ is
+$\equiv1$ modulo the prime ideal $(1-\zeta_b)$, which lies over $p$; so the last sum is
+$\equiv L_1$, and $L_1\not\equiv0$ because $L_1\mid p-1$. Thus $G_M(z)\ne0$.
+\end{proof}
+
+\begin{theorem}[Minimal polynomial]\label{thm:minpoly}
+Let $a'=\min(a,w+s)$, $g_0=a$ and $g_i=a'-ie$ for $1\le i\le K:=\kJ-1$, so that
+$g_1>\dots>g_K\ge1$. The minimal polynomial of $P$ is
+\[
+  (x-2)\prod_{i=0}^{K}\bigl(x^{L_{g_i}}-1\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Annihilation.} By Theorem~\ref{thm:drop}, $(P^L-I)\F\subseteq V_{a'-e}$. Let $1\le h\le a$.
+On $V_h$ the operator $M_\lambda^{L_h}$ is the identity, so the computation leading to
+\eqref{eq:product} gives $P^{L_h}-I=\sum_{j\ge1}\Psi_j(L_h)$ on $V_h$, and this maps $V_h$ into
+$V_{h-e}$ by Lemma~\ref{lem:level}. Applying this with $h=g_1,\dots,g_K$ in turn,
+$\prod_{i=0}^{K}(P^{L_{g_i}}-I)$ maps $\F$ into $V_{a'-(K+1)e}=V_0$, which $P-2I$ kills.
+
+\emph{Minimality.} By Proposition~\ref{prop:charpoly} the root $2$ is simple and every $L$-th
+root of unity is a root of the minimal polynomial. So we may assume $K\ge1$; then $e<a$ and
+$v_p(m)=e$. Let $\zeta$ be a root of unity of order $n\mid L$. Since $L_h\mid L_{h'}$ for
+$h\le h'$, the set of $i\in\{1,\dots,K\}$ with $n\mid L_{g_i}$ is an initial segment
+$\{1,\dots,I\}$, and $\zeta$ is a root of the product above with multiplicity $I+1$. Suppose that
+its multiplicity in the minimal polynomial $\mu_P$ is at most $I$; then $I\ge1$. Write
+$\mu_P(x)=(x-\zeta)^{j}R(x)$ with $j\le I$ and $R(\zeta)\ne0$, and put
+$T(x)=\prod_{i=0}^{I-1}(x^{L_{g_i}}-1)$. Every factor of $T$ vanishes at $\zeta$, so $\mu_P$
+divides $RT$ and $R(P)T(P)=0$.
+
+We compute $T(P)\chi_\xi$ for a frequency $\xi$ with $v_p(\xi)=a-a'$. For every $\theta$ we have
+$X_\gamma\chi_\theta=\exp(2\pi i\theta\gamma/N)\,\chi_{m\theta}$, so
+$\Psi_j(t)\chi_\theta$ is a multiple of $\chi_{m^j\theta}$ and
+$\Psi_1(t)\chi_\theta=G_t(\theta c)\,\chi_{m\theta}$. The character $\chi_{m^j\xi}$ lies in
+$V_{a'-je}$. Applying the factors of $T(P)$ in the order $i=0,1,\dots,I-1$, and using
+$P^{L_{g_i}}-I=\sum_{j\ge1}\Psi_j(L_{g_i})$ on $V_{g_i}$, we get by induction
+\[
+  T(P)\chi_\xi=G\,\chi_{\eta}+\sum_{j>I}\alpha_j\,\chi_{m^j\xi},\qquad
+  \eta=m^I\xi,\qquad G=\prod_{i=0}^{I-1}G_{L_{g_i}}(m^i\xi c),
+\]
+with complex numbers $\alpha_j$. Each factor of $G$ is non-zero. Indeed, put $z=m^i\xi c$ and
+$a''=a'-s$. If $s=a$ or $ie\ge a''$, then $z\equiv0\pmod N$ and $G_{L_{g_i}}(z)=L_{g_i}$.
+Otherwise $v_p(z)=a-b$ with $b=a''-ie$, and $1\le b\le a''\le w$, so Lemma~\ref{lem:gauss} applies
+with $M=L_{g_i}$.
+
+Put $g=g_I$. Then $v_p(\eta)=a-g$ with $g\ge1$, and $m^j\xi$ for $j>I$ has larger valuation or is
+$0$; hence $T(P)\chi_\xi\in G\chi_\eta+V_{g-1}\otimes\C$. The operator $P$ preserves $V_g$ and
+$V_{g-1}$. In the quotient $(V_g/V_{g-1})\otimes\C$ the classes of the characters $\chi_\theta$
+with $v_p(\theta)=a-g$ form a basis, and $P$ permutes them by $\theta\mapsto\lambda\theta$,
+because the second term of $P\chi_\theta$ lies in $V_{g-e}$; all cycles have length $L_g$ (proof
+of Proposition~\ref{prop:charpoly}). So the polynomials $q$ with $q(P)\chi_\eta\in V_{g-1}\otimes\C$
+are the multiples of $x^{L_g}-1$. Now $R(P)T(P)\chi_\xi=0$ and $G\ne0$ give
+$R(P)\chi_\eta\in V_{g-1}\otimes\C$, so $x^{L_g}-1$ divides $R$. But $n\mid L_{g_I}=L_g$, so
+$R(\zeta)=0$, a contradiction. Hence every root of the product has at least the same multiplicity
+in $\mu_P$, and by the first part the two polynomials are equal.
+\end{proof}
+
 \begin{proof}[Proof of Theorems~\ref{thm:J} and~\ref{thm:jordan}]
 (1)$\Leftrightarrow$(2) is Proposition~\ref{prop:charpoly}. Theorem~\ref{thm:drop} gives
 (3)$\Rightarrow$(1). If $k<\kJ$ and $(P-2I)D^k=0$, then
 $(P-2I)D^{\kJ-1}=D^{\kJ-1-k}(P-2I)D^k=0$, contradicting Theorem~\ref{thm:witness} if $s<a$ and
 Proposition~\ref{prop:czero} if $s=a$ (when $\kJ=1$ there is nothing to prove, as $P\ne2I$). For
-Theorem~\ref{thm:jordan}, (1) and (2) are Proposition~\ref{prop:charpoly}. Since $P$ is
-rational, its minimal polynomial over $\C$ lies in $\Q[x]$, and it divides
-$(x-2)(x^L-1)^{\kJ}$, which annihilates $P$ by Theorem~\ref{thm:J}. As $2$ is an eigenvalue and
-each $\Phi_n$ ($n\mid L$) is irreducible over $\Q$, it has the form
-$(x-2)\prod_{n\mid L}\Phi_n(x)^{\mu_n}$ with $0\le\mu_n\le\kJ$. The factor $x^{L_a}-1=x^L-1$ occurs in
-$\det(xI-P)$, so $\mu_n\ge1$ for all $n\mid L$. Since $(x-2)(x^L-1)^{\kJ-1}$ does not
-annihilate $P$ and $x^L-1$ is squarefree, we get $1\le \mu_n\le\kJ=\max_n\mu_n$. Part (4) follows, since $\min(a,w+s)\le e$ iff
+Theorem~\ref{thm:jordan}, (1) and (2) are Proposition~\ref{prop:charpoly}, and the first form of
+the minimal polynomial in (3) is Theorem~\ref{thm:minpoly}. Each factor $x^{L_{g_i}}-1$ is the
+product of the $\Phi_n$ with $n\mid L_{g_i}$, and for $n\mid L$ we have $n\mid L_g$ iff
+$g\ge h_n$. This holds for $g_0=a$, and for $g_i=a'-ie$ exactly when $1\le i\le(a'-h_n)/e$; all
+such $i$ are at most $K=\lfloor(a'-1)/e\rfloor$. So $\Phi_n$ occurs
+$\mu_n=1+\lfloor\max(0,a'-h_n)/e\rfloor$ times. If $n\mid L_1$ then $h_n=1$ and $\mu_n=K+1=\kJ$.
+The largest Jordan block at an eigenvalue has size equal to its multiplicity in the minimal
+polynomial, and $\mu_n\le\kJ$ for all $n$. Part (4) follows, since $\min(a,w+s)\le e$ iff
 $e=a$ or $w+s\le e$.
 \end{proof}
 
-\begin{remark}[Second proof via Gauss periods]\label{rem:gauss}
-For $s<a$ one can also take $f=\chi_\xi$ with $v_p(\xi)=a-a'$, so $\chi_\xi\in V_{a'}$. By
-\eqref{eq:leading}, $D^K\chi_\xi=\prod_{i<K}G(m^i\xi c)\,\chi_{m^K\xi}+\text{const}$ with the
-Gauss periods $G(z)=\sum_{y\in \Delta}\exp(2\pi izy/N)$, and $\chi_{m^K\xi}$ is not constant
-because $Ke<a'$. If $ie\ge a''$, then $z=m^i\xi c\equiv0$ and $G(z)=L$. If $ie<a''$, put
-$b=a''-ie\in[1,a'']$, so $z=p^{a-b}z'$ with $z'$ a unit and, with $\zeta_b=\exp(2\pi i/p^b)$,
-$G(z)=(L/L_1)\sum_{y\in z'\Delta_b}\zeta_b^{\,y}$, where $\Delta_b=\langle d\bmod p^b\rangle$ has
-$L_1$ elements because $b\le w$. In $\Z[\zeta_b]$ every $\zeta_b^{\,y}\equiv1$ modulo the prime
-$(1-\zeta_b)$, which lies over $p$; so the sum is $\equiv L_1\not\equiv0$, and $G(z)\ne0$. For odd $p$, $\chi_{\pm m^K\xi}$ are distinct non-trivial characters (as
+\begin{remark}[Second proof of the lower bound]\label{rem:gauss}
+Theorem~\ref{thm:minpoly} gives another proof that $(P-2I)D^{\kJ-1}\ne0$, with a character as
+witness. Directly: for $s<a$ and $v_p(\xi)=a-a'$, \eqref{eq:leading} gives
+$D^K\chi_\xi=\prod_{i<K}G_L(m^i\xi c)\,\chi_{m^K\xi}+\text{const}$; every factor is non-zero by
+the argument in the proof of Theorem~\ref{thm:minpoly}, and $\chi_{m^K\xi}$ is not constant
+because $Ke<a'$. For odd $p$, $\chi_{\pm m^K\xi}$ are distinct non-trivial characters (as
 $2m^K\xi\not\equiv0\pmod N$), so $\operatorname{Re}(\alpha\chi_{m^K\xi})$ is non-constant for
 every $\alpha\ne0$, and taking $\xi=p^{a-a'}$ gives the real witness
 $\cos(2\pi p^{a-a'}r/p^a)$.
@@ -469,37 +571,72 @@ $\ker_\C(P_\omega-WI)=\C\one$. If moreover $\omega_0\omega_1\ne0$, the leading t
 \eqref{eq:leading} becomes $(\omega_0^{L-1}\omega_1)^KD_1^K$, a non-zero multiple of the one
 above, so the witnesses of Theorem~\ref{thm:witness} and Proposition~\ref{prop:czero} still work.
 Hence, for $\omega_0\omega_1\ne0$ and $W^L\ne\omega_0^L$ (for example positive weights), the least
-$k$ with $(P_\omega-WI)D_\omega^k=0$ is again $\kJ$.
+$k$ with $(P_\omega-WI)D_\omega^k=0$ is again $\kJ$. Under the same two conditions the proof of
+Theorem~\ref{thm:minpoly} gives the minimal polynomial
+$(x-W)\prod_{i=0}^{K}\bigl(x^{L_{g_i}}-\omega_0^{L_{g_i}}\bigr)$ of $P_\omega$: on $V_h$ one has
+$P_\omega^{L_h}-\omega_0^{L_h}I=\sum_{j\ge1}\omega_0^{L_h-j}\omega_1^j\Psi_j(L_h)$, the leading
+coefficient $G$ is multiplied by a non-zero power product of $\omega_0,\omega_1$, and on
+$V_g/V_{g-1}$ the operator $P_\omega$ is $\omega_0$ times a permutation.
 
 (iii) \emph{$p=2$.} Oddness of $p$ is used only in Lemma~\ref{lem:lte}. For $p=2$ we have
 $L_1=1$ and $w=v_2(d-1)$. The lower bound uses only the last clause of Lemma~\ref{lem:lte}
 ($b\le w$), which is trivial for $p=2$ ($d\equiv1\pmod{2^b}$, so $L_b=1$), and
-Proposition~\ref{prop:czero} holds for every prime; so $\kJ$ is a lower bound for $p=2$. If
+Proposition~\ref{prop:czero} and Lemma~\ref{lem:gauss} hold for every prime; so $\kJ$ is a lower bound for $p=2$. If
 $d\equiv1\pmod4$, then $w\ge2$ and Lemma~\ref{lem:lte} holds verbatim, because for
 $x\equiv1\pmod4$ one has $v_2(x^n-1)=v_2(x-1)+v_2(n)$: for odd $n$ the quotient
-$(x^n-1)/(x-1)$ is a sum of $n$ odd terms, and $x+1\equiv2\pmod4$. So Theorems~\ref{thm:J}
-and~\ref{thm:jordan} hold for $p=2$ and $d\equiv1\pmod4$, and also for $p=2$ and $c\equiv0$. For
+$(x^n-1)/(x-1)$ is a sum of $n$ odd terms, and $x+1\equiv2\pmod4$. So Theorems~\ref{thm:J}, \ref{thm:jordan} and~\ref{thm:minpoly} hold for $p=2$ and
+$d\equiv1\pmod4$, and also for $p=2$ and $c\equiv0$. For
 $d\equiv3\pmod4$ the upper bound fails in general: $(p,a,d,m,c)=(2,3,3,2,1)$ has index
 $2>\kJ=1$, because $\ord_83=\ord_43$.
 \end{remark}
 
-\begin{conjecture}[Jordan exponents]\label{conj:en}
-Assume $s<a$. For $n\mid L$ let $v_n=\max\{v<a:\ n\mid L_{a-v}\}$. Then
+\begin{corollary}[Jordan exponents]\label{cor:exponents}
+Let $n\mid L$, and write $n=n_1p^{j}$ with $p\nmid n_1$. The largest Jordan block of $P$ at a
+primitive $n$-th root of unity has size
 \[
-  \mu_n=\min\Bigl(\Bigl\lceil\frac{v_n+1}{e}\Bigr\rceil,\ 1+\Bigl\lfloor\frac{\max(0,\,w-1+s-(a-1-v_n))}{e}\Bigr\rfloor\Bigr),
+  \mu_n=\begin{cases}
+    \kJ, & j=0,\\[2pt]
+    1+\Bigl\lfloor\dfrac{\max(0,\,\min(a-w,\,s)-j)}{e}\Bigr\rfloor, & j\ge1.
+  \end{cases}
 \]
-with the second term understood as $\infty$ if $w=\infty$.
-\end{conjecture}
+In particular the largest block occurs at the eigenvalue $1$, and if $s\le e$ then all Jordan
+blocks at eigenvalues of order divisible by $p$ are trivial.
+\end{corollary}
 
-The conjecture was fitted to, and agrees with, all $9{,}327$ exponents in the $2{,}422$ certified
-minimal polynomials of Appendix~\ref{sec:checks} ($1{,}856$ parameter sets with $N\le125$, one or
-two weightings each). It is not proved. For $n=1$ we have $v_1=a-1$, and the formula gives
-$\kJ$; this special case is the following observation.
+\begin{proof}
+By Lemma~\ref{lem:lte}, $L_h=L_1p^{\max(0,h-w)}$ with $p\nmid L_1$. So $h_n=1$ if $j=0$, and
+$h_n=w+j$ if $j\ge1$; then $a'-h_n=\min(a-w,s)-j$. Apply Theorem~\ref{thm:jordan}(3).
+\end{proof}
 
-\begin{observation}\label{obs:e1}
-In all $1{,}856$ parameter sets of Appendix~\ref{sec:checks} with a certified minimal polynomial,
-$\mu_1=\kJ$: a largest Jordan block belongs to the eigenvalue $1$.
-\end{observation}
+With $v_n=a-h_n=\max\{v<a:\ n\mid L_{a-v}\}$ the exponents read
+$\mu_n=\min\bigl(\lceil(v_n+1)/e\rceil,\ 1+\lfloor\max(0,\,w-1+s-(a-1-v_n))/e\rfloor\bigr)$. In
+this form the formula was first found experimentally, by fitting the $9{,}327$ exponents of the
+$2{,}422$ certified minimal polynomials of Appendix~\ref{sec:checks} ($1{,}856$ parameter sets
+with $N\le125$, one or two weightings each); it agrees with all of them.
+
+\subsection*{Formalization} The mathematical content of this paper is machine-checked in
+Lean~4 \cite{dMU} with the library Mathlib \cite{Mathlib}: every theorem, proposition, lemma and
+corollary of Sections~1--\ref{sec:multi}, the claims of Remarks~\ref{rem:gauss}
+and~\ref{rem:scope}, the explicit examples and counterexamples, and the finite comparisons with
+the literature in Section~\ref{sec:related}. The sources are in the directory \texttt{lean} of the
+accompanying repository, with a table matching each statement to its formal counterpart. They
+use no axioms beyond the three standard ones of Lean's classical logic, and the numerical
+examples are checked by computation in the kernel. Three points differ from the text. First,
+$w$ is replaced by $\min(w,a)$, which is all that the statements use, and
+Theorems~\ref{thm:J}, \ref{thm:jordan} and~\ref{thm:minpoly} are proved for every prime $p$ under
+the hypothesis ``$L_b=pL_{b-1}$ for $w<b\le a$, or $c\equiv0\pmod N$'', which is then verified
+for odd $p$ and for $p=2$, $d\equiv1\pmod4$ (Lemma~\ref{lem:lte}, Remark~\ref{rem:scope}(iii)).
+Second, the formal proofs of the upper bound and of Theorem~\ref{thm:minpoly} work throughout
+with the characters $\chi_\xi$ of the proof of Proposition~\ref{prop:charpoly}, where
+Lemma~\ref{lem:sweep} becomes the vanishing of a geometric sum; Lemmas~\ref{lem:level},
+\ref{lem:sweep}, \ref{lem:period} and Theorem~\ref{thm:drop} are also formalized as stated, and
+the statements over $\Q$, $\Z$ and arbitrary commutative rings are deduced from those over $\C$.
+Third, Mathlib has no Jordan normal form: ``the largest Jordan block at $\mu$ has size $k$'' is
+formalized as ``$k$ is the least integer with $\ker(P-\mu)^k=\ker(P-\mu)^{k+1}$'', which is
+shown to be the multiplicity of $\mu$ in the minimal polynomial, and ``diagonalizable'' as ``the
+eigenspaces span''. Not formalized are the asymptotic statement in the Motivation paragraph of
+the Introduction, the certification sweep of Appendix~\ref{sec:checks}, and the attributions in
+Section~\ref{sec:related}.
 
 \section{Several contracting branches}\label{sec:multi}
 
@@ -573,7 +710,18 @@ $V_0$, and $(P-WI)V_0=0$.
 This is only an upper bound, and (S) cannot be dropped: for $p=3$, $a=4$, $d\in\{4,5,7\}$
 and branches $(m_i,c_i)=(6,3),(3,1)$ or $(3,3),(3,2)$ (all weights $1$), $k^*=2$ but the
 exact index is $3$. The proof shows where it breaks: the word ``branch 2, then branch 1'' has two
-letters at the same depth. Moreover, the exact index is not a function of
+letters at the same depth.
+
+Without (S) a weaker bound survives. A word of length $1$ has a single depth, so the periodicity
+claim for it does not use (S); and a word $\mathbf i$ of length $l\ge2$ maps $V_h$ into
+$V_{h-e_{i_1}-\dots-e_{i_l}}$ by Lemma~\ref{lem:level}. Hence, for arbitrary branches,
+\[
+ D(V_h)\subseteq V_{\nu^{\circ}(h)},\qquad
+ \nu^{\circ}(h)=\max\Bigl(\nu^*(h),\ \max_{i,i'}\,(h-e_i-e_{i'})\Bigr),
+\]
+and $(P-WI)D^{k}=0$ as soon as the $k$-fold iterate of $\nu^{\circ}$ sends $a$ to $0$. In the
+examples above $\nu^{\circ}$ sends $4\mapsto2\mapsto1\mapsto0$, so the index is at most $3$,
+which is the exact value. Moreover, the exact index is not a function of
 $(p,d,(e_i),(s_i),w)$:
 
 \begin{example}[Shift dependence]\label{ex:shift}
@@ -634,7 +782,8 @@ statement. Recursions modulo $3^k$ for counting predecessors appear in
 \emph{Feix--Muriel--Rouet} \cite{FMR} prove a ``forgetting mechanism'': by Lagarias'
 annotation \cite{Lag}, certain $2^k\times2^k$ matrices satisfy $M_k^k=J$, the all-$2^{-k}$
 matrix. So $x^k(x-1)$ annihilates $M_k$; in our reconstruction of $M_k$ it is the minimal
-polynomial for $k\le6$. This is the $2$-adic, $p\mid d$ regime. Theorem~\ref{thm:J} is the
+polynomial for every $k\ge1$, because $(M_k^j)_{rs}=2^{-j}$ if $s\equiv T^j(r)\pmod{2^{k-j}}$
+and $0$ otherwise ($0\le j\le k$), so $M_k^{k-1}\ne M_k^k=J$. This is the $2$-adic, $p\mid d$ regime. Theorem~\ref{thm:J} is the
 $p\nmid d$ counterpart, where a cyclic part survives and the restart is exact only up to the term
 $2^{-L}I$. We could not read the full text of \cite{FMR}.
 
@@ -656,18 +805,19 @@ invertible $\mathrm{SL}_2(\Z)$ actions, with no contracting branch. Chang \cite{
 $2$-adic Syracuse transfer operators modulo $2^K$. Neither gives an index formula.
 
 \subsection*{Novelty} To our knowledge, none of the sources above states Theorem~\ref{thm:J}, its
-index formula, the restart identity for $a\ge2$, or Corollary~\ref{cor:wief}. We could not access
+index formula, the minimal polynomial of Theorem~\ref{thm:minpoly}, the restart identity for
+$a\ge2$, or Corollary~\ref{cor:wief}. We could not access
 the full text of \cite{FMR} or the relevant chapter of Steinberg's monograph \cite{Ste}.
 
 \section*{Acknowledgements and use of AI}
 This work was carried out with the assistance of large language model agents (Claude Fable~5.2
 from Anthropic, Gemini~4 Neon from Google, and GPT-6.2 Astra from OpenAI, via Codex),
-used under the author's direction for drafting proofs, writing the exact-arithmetic checkers,
-searching the literature and carrying out the independent re-derivations mentioned in the
+used under the author's direction for drafting proofs, writing the exact-arithmetic checkers
+and the Lean formalization, searching the literature and carrying out the independent re-derivations mentioned in the
 introduction. The author checked the arguments and is responsible for all content.
 
 \section*{Code and data availability}
-The checking scripts and their outputs are in the repository
+The checking scripts, their outputs and the Lean sources are in the repository
 \url{https://github.com/isakruas/affine-walk-jordan-blocks}; an archived copy with a permanent
 identifier will accompany the published version.
 
@@ -689,12 +839,12 @@ Script & Check & Result\\
 \midrule
 \texttt{certify.py} (A) & index via exact Fourier chains in $\Z[\Z/N]$ vs.\ $\kJ$ & $10{,}413/10{,}413$ cases\\
 \texttt{certify.py} (B) & full $N\times N$ integer matrix, $N\le2197$, several weights & $8{,}550$ runs\\
-\texttt{certify.py} (C) & certified minimal polynomial over $\Q$, $N\le125$; shape of Thm.~\ref{thm:jordan} & $1{,}856/1{,}856$ sets\\
+\texttt{certify.py} (C) & certified minimal polynomial over $\Q$, $N\le125$; equals that of Thm.~\ref{thm:minpoly} & $2{,}422$ polynomials\\
 \texttt{check\_upper.py} & every lemma of \S\ref{sec:upper} separately, with negative controls & $271{,}411$ checks\\
 \texttt{independent\_upper.py} & independent re-derivation; index $=\kJ$ directly & $2{,}124$ sets\\
 \texttt{check\_lower.py} & witness of Thm.~\ref{thm:witness}; direct brute force & $6{,}832$; $6{,}806$ cases\\
 \texttt{independent\_lower.py} & independent re-derivation; random and hidden cases & $1{,}092$ cases\\
-\texttt{verify.py} & index (including $c\equiv0$ and $p=2$), witness, char.\ polynomial (also weighted), Collatz restart and Syracuse law, weights, \S\ref{sec:multi} & all pass\\
+\texttt{verify.py} & index (including $c\equiv0$ and $p=2$), witness, char.\ polynomial (also weighted), minimal polynomial (Thm.~\ref{thm:minpoly}, also weighted and $p=2$), Collatz restart and Syracuse law, weights, \S\ref{sec:multi} & all pass\\
 \texttt{literature\_checks.py} & Matthews' matrix and closed form; restart for $a\le4$; FMR chain, $k\le6$ & all pass\\
 \bottomrule
 \end{tabular}
@@ -765,6 +915,9 @@ walks.}\label{tab:cases}
   (1963--1999) (sorted by author)}, arXiv:math/0309224.
 \bibitem{Lei} G.~M.~Leigh, \emph{A Markov process underlying the generalized Syracuse
   algorithm}, Acta Arith.\ \textbf{46} (1986), 125--143.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings
+  of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020),
+  ACM, 2020, 367--381.
 \bibitem{Mat} K.~R.~Matthews, \emph{Generalized $3x+1$ mappings: Markov chains and ergodic
   theory}, in: J.~C.~Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem},
   Amer.\ Math.\ Soc., Providence, RI, 2010, 79--103.
@@ -774,6 +927,9 @@ walks.}\label{tab:cases}
   Syracuse algorithm}, Acta Arith.\ \textbf{45} (1985), 29--42.
 \bibitem{Mei} W.~Meissner, \emph{\"Uber die Teilbarkeit von $2^p-2$ durch das Quadrat der
   Primzahl $p=1093$}, Sitzungsber.\ K\"onigl.\ Preu\ss.\ Akad.\ Wiss.\ Berlin (1913), 663--667.
+\bibitem{dMU} L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming
+  language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699},
+  Springer, 2021, 625--635.
 \bibitem{Pra} S.~Pratiher, \emph{Residue automata modulo $3^k$, Syracuse random variables,
   and terminal-branch bias in Collatz trajectories}, arXiv:1608.03600v8 [math.GM], 2026
   (unrefereed preprint).

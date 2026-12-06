@@ -2,9 +2,12 @@
 # Copyright (c) Isak Paulo de Andrade Ruas. Post-processing of certify_results.json (stdlib only, exact ints).
 """Checks on the certification sweep output:
   1. The naive restart criterion: k = 1 iff w + s <= e.
-  2. Data-fitted (CONJECTURAL) exponent of Phi_n in the certified minimal polynomial:
+  2. Exponent of Phi_n in the certified minimal polynomial (Corollary 5.5, in the form in which
+     it was first found by fitting the data):
        e_n = min(ceil((v_n+1)/e), 1 + floor(max(0, w-1+s-(a-1-v_n))/e)),
      v_n = max{v < a : n | ord_{p^{a-v}}(d)}.  For n = 1 (v_n = a-1) this is the index kappa of Theorem 1.1.
+  3. The certified minimal polynomial equals the product of Theorem 4.5,
+       (x - W) prod_{i=0}^{kappa-1} (x^{L_{g_i}} - w0^{L_{g_i}}),  g_0 = a,  g_i = min(a, w+s) - i e.
 Usage: python3 certify_analyze.py [certify_results.json]"""
 import json, os, sys
 from collections import Counter
@@ -50,4 +53,21 @@ for r in R:
     shape_ok += ok_shape
 print("certified minpolys: cases", mp_cases, "| shape (x-W) prod_{n|L} Phi_n^{e_n}, every n|L present, e_1 = max e_n = k:",
       shape_ok, "of", mp_cases)
-print("conjectural e_n formula: tested", tot, "exponents, mismatches", bad)
+print("e_n formula (Corollary 5.5): tested", tot, "exponents, mismatches", bad)
+
+npoly = bad5 = 0
+for r in R:
+    if 'minpoly' not in r:
+        continue
+    p, a, d, e, s, L = r['p'], r['a'], r['d'], r['e'], r['s'], r['L']
+    ap = min(a, r['w'] + s)                      # r['w'] is min(w, a), which gives the same a'
+    kappa = -(-ap // e)
+    Ls = [L] + [mult_order(d, p, ap - i * e) for i in range(1, kappa)]
+    pred = {n: sum(1 for M in Ls if M % n == 0) for n in range(1, L + 1) if L % n == 0}
+    for wt, x in r['minpoly'].items():
+        npoly += 1
+        if {int(n): v for n, v in x['exps'].items()} != pred:
+            bad5 += 1
+print("Theorem 4.5 product formula:", npoly, "certified minimal polynomials, mismatches", bad5)
+if bad or bad5 or bad_i2:
+    sys.exit(1)
