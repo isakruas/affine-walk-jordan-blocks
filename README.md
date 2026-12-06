@@ -1,5 +1,7 @@
 # Largest Jordan blocks of affine random walks modulo prime powers
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885312.svg)](https://doi.org/10.5281/zenodo.24885312)
+
 Paper and exact-arithmetic verification code for
 
 > Isak Paulo de Andrade Ruas, *Largest Jordan blocks of affine random walks modulo prime powers*, 2026.
@@ -102,4 +104,6 @@ Code: MIT (see `LICENSE`). The paper (`paper/`) is © 2026 Isak Paulo de Andrade
 
 ## Citation
 
-See `CITATION.cff`. An arXiv identifier will be added here once available.
+See `CITATION.cff`. An archived copy of this repository is available on Zenodo:
+[doi:10.5281/zenodo.24885312](https://doi.org/10.5281/zenodo.24885312) (this DOI always resolves to
+the latest archived version). An arXiv identifier will be added here once available.
