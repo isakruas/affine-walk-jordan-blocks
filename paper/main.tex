@@ -46,12 +46,12 @@ $\lceil \min(a,\,w+s)/e\rceil$, where $e=\min(v_p(m),a)$, $s=\min(v_p(c),a)$ and
 $w=v_p(d^{\ord_p d}-1)$ is a lifting-the-exponent defect; this holds for every $c$. Together
 with the characteristic polynomial, which extends Pratiher's computation for the Collatz chain,
 this gives the size of the largest Jordan block of $P$ and an exact criterion for
-diagonalizability. The Collatz chain modulo $3^a$ is diagonalizable for every $a$, and its
-stationary law $\pi$ satisfies the exact restart identity
-$Q^L=2^{-L}I+(1-2^{-L})\one\pi^{\mathsf T}$ with $L=\varphi(3^a)$, an operator form of Tao's
-result that $(2^L-1)\pi$ is an integer vector. For $x\mapsto x/2$, $(px+1)/2$ the obstruction to
-diagonalizability is that $p$ is a base-$2$ Wieferich prime. With several contracting branches we
-prove an upper bound under a condition on the shifts, and show that the index then depends on the
+diagonalizability. The Collatz chain modulo $3^a$ is diagonalizable for every $a$, and
+satisfies the exact restart identity
+$Q^L=2^{-L}I+(1-2^{-L})\one\pi^{\mathsf T}$ with $L=\varphi(3^a)$ and stationary law $\pi$, an operator form of Tao's
+result that $(2^L-1)\pi$ is an integer vector. For $x\mapsto x/2$, $(px+1)/2$, the chain is
+diagonalizable modulo every $p^a$ if and only if $p$ is not a base-$2$ Wieferich prime. With several contracting branches we
+prove an upper bound under a valuation condition on the branches, and show that the index then depends on the
 shifts.
 \end{abstract}
 
@@ -76,14 +76,15 @@ $a\le3$). For $d\ne2$ the walk is not the residue chain of a generalized Collatz
 divisor $d$ has $d$ branches \cite{Mat,Ven}; such chains are the multi-branch walks of
 Section~\ref{sec:multi}.
 
-Put $e=\min(v_p(m),a)\ge1$, $s=\min(v_p(c),a)$, $L_b=\ord_{p^b}(d)$ for $0\le b\le a$ (so
+Put $e=\min(v_p(m),a)\ge1$, $s=\min(v_p(c),a)$, $L_b=\ord_{p^b}(d)$ for $b\ge0$ (so
 $L_0=1$ and $L_a=L$), and $w=v_p(d^{L_1}-1)\in\{1,2,\dots\}\cup\{\infty\}$. The value of $w$
 depends on the integer $d$, but only $\min(w,a)$ enters below, and $\min(w,a)$ depends only on
 $d\bmod N$. Define
 \[
   \kJ:=\Bigl\lceil\frac{\min(a,\,w+s)}{e}\Bigr\rceil
-  =\min\Bigl(\Bigl\lceil\frac ae\Bigr\rceil,\ 1+\Bigl\lfloor\frac{w-1+s}{e}\Bigr\rfloor\Bigr).
+  =\min\Bigl(\Bigl\lceil\frac ae\Bigr\rceil,\ 1+\Bigl\lfloor\frac{w-1+s}{e}\Bigr\rfloor\Bigr),
 \]
+where the second term in the minimum is taken to be $\infty$ if $w=\infty$.
 The two expressions agree because $x\mapsto\lceil x/e\rceil$ is non-decreasing and
 $\lceil n/e\rceil=1+\lfloor (n-1)/e\rfloor$ for integers $n\ge1$.
 
@@ -160,7 +161,7 @@ the other arguments were checked by exact computation only.
 
 \subsection*{Levels} For $0\le h\le a$ let $V_h\subseteq\F$ be the functions of
 $r\bmod p^h$; so $V_0$ is the constants, $V_a=\F$, and we put $V_x:=V_0$ for $x\le0$.
-For $1\le h\le a$ let $S_hg(r)=\sum_{\beta<p}g(r+\beta p^{h-1})$ (the fibre sum) and
+For $1\le h\le a$ let $S_hg(r)=\sum_{0\le\beta<p}g(r+\beta p^{h-1})$ (the fibre sum) and
 $F_h=\{g\in V_h: S_hg=0\}$. Since $p^{-1}S_h$ is a projection of $V_h$ onto $V_{h-1}$,
 \begin{equation}\label{eq:split}
   V_h=V_{h-1}\oplus F_h,\qquad V_h=V_0\oplus F_1\oplus\dots\oplus F_h .
@@ -225,8 +226,8 @@ $\xi=p^v\xi'$ with $\xi'$ a unit modulo $p^{a-v}$, we have $\lambda^t\xi=\xi$ if
 $\lambda^t\equiv1\pmod{p^{a-v}}$, so multiplication by $\lambda$ acts freely and every cycle has
 length $\ord_{p^{a-v}}(\lambda)=L_{a-v}$. A cycle of length $\ell$ has characteristic polynomial
 $x^\ell-1$, and there are $\varphi(p^{a-v})$ characters of valuation $v$. Since $2$ is not a root
-of unity it is simple, so $\ker(P-2I)=\C\one$. Finally
-$(P-2I)D^k=0$ iff $D^k\F\subseteq\ker(P-2I)=V_0$.
+of unity it is simple, so $\ker_\C(P-2I)=\C\one$ and hence $\ker_\Q(P-2I)=V_0$. Finally
+$(P-2I)D^k=0$ iff $D^k\F\subseteq\ker_\Q(P-2I)=V_0$.
 \end{proof}
 
 For the Collatz chain this is Pratiher's computation \cite[Thm.~5.1]{Pra}, which uses the same
@@ -270,7 +271,7 @@ by Lemma~\ref{lem:sweep}.
 \end{proof}
 
 Since $L_{h-s}\mid L$ and $\Psi_l(0)=0$ for $l\ge1$, Lemma~\ref{lem:period} gives
-$\Psi_j(L)g=0$ whenever $g\in F_h$ and $h-s-(j-1)e\ge w+1$.
+$\Psi_j(L)g=0$ whenever $j\ge1$, $1\le h\le a$, $g\in F_h$ and $h-s-(j-1)e\ge w+1$.
 
 \begin{theorem}[Level drop]\label{thm:drop}
 $D(V_h)\subseteq V_{\nu(h)}$ with $\nu(h)=\max\bigl(0,\min(h,w+s)-e\bigr)$.
@@ -287,8 +288,9 @@ Starting from $V_a$, one step reaches $V_{\min(a,\eta)-e}$ and every further ste
 level by at least $e$, so $\kJ$ steps reach $V_0$. Finally $(P-2I)V_0=0$.
 \end{proof}
 
-The proof uses only integer-valued functions and finite sums. It covers $s=a$: then $h\le\eta$
-for every $h$, and only Lemma~\ref{lem:level} is used.
+Although \eqref{eq:split} divides by $p$, $(P-2I)D^{\kJ}$ is an integer matrix vanishing over
+$\Q$ and hence over every commutative ring (Remark~\ref{rem:scope}(i)). The proof covers $s=a$:
+then $h\le\eta$ for every $h$, and only Lemma~\ref{lem:level} is used.
 
 \section{The lower bound}\label{sec:lower}
 
@@ -309,7 +311,7 @@ $D_1^K$ has total degree $\ge K+1$, so for $f\in V_{a'}$ (with values in $\Q$ or
 \end{equation}
 
 \begin{lemma}[Digits]\label{lem:digits}
-Let $\mathcal I=\{i<K: ie<a''\}$, $\Delta''=\langle d\bmod p^{a''}\rangle$ and
+Let $\mathcal I=\{0\le i<K: ie<a''\}$, $\Delta''=\langle d\bmod p^{a''}\rangle$ and
 $\Sigma:(\Delta'')^{\mathcal I}\to\Z/p^{a''}$, $\Sigma(y)=\sum_{i\in\mathcal I}m^iy_i$. Then $\Sigma$ is injective, and
 its image $\mathcal T$ meets each fibre of $\Z/p^{a''}\to\Z/p^{a''-1}$ in at most
 $L_1\le p-1$ points.
@@ -318,9 +320,12 @@ $L_1\le p-1$ points.
 \begin{proof}
 Let $y\ne y'$ and let $i_0$ be the first index where they differ. Since $a''\le w$,
 Lemma~\ref{lem:lte} makes $y_{i_0}-y'_{i_0}$ a unit, so
-$v_p(\Sigma(y)-\Sigma(y'))=i_0e<a''$. Two distinct points of one fibre differ with valuation
-$a''-1$, so their tuples first differ at $i_0=(a''-1)/e$, which is $\max\mathcal I$; hence they differ
-only there, and the fibre injects into $\Delta''$, of order $L_1$.
+$v_p(\Sigma(y)-\Sigma(y'))=i_0e<a''$. If a fibre contains at most one point of $\mathcal T$ the
+bound is trivial ($L_1\ge1$). Otherwise, any two distinct points of $\mathcal T$ in that fibre
+differ with valuation $a''-1$, forcing their tuples to first differ at
+$i_0=(a''-1)/e\in\mathcal I$, which must equal $\max\mathcal I$ because $(i_0+1)e=a''-1+e\ge a''$;
+hence all points of $\mathcal T$ in the fibre agree outside $i_0$, and the fibre injects into
+$\Delta''$, of order $L_1$.
 \end{proof}
 
 \begin{theorem}[Explicit witness]\label{thm:witness}
@@ -355,8 +360,11 @@ $D^K\chi_\xi$ is a sum of terms $\prod_i\binom L{j_i}\,\chi_{m^{J}\xi}$ with $J=
 The only term with $J=K$ has all $j_i=1$ and coefficient $L^K$. Since $e<a$ we have $v_p(m)=e$, so
 for $J\ge K+1$ the frequency $m^J\xi$ has valuation $\ge(K+1)e\ge a$, i.e.\ it is $0$ and
 $\chi_0=\one$. The frequency $m^K\xi$ has valuation $Ke<a$, so $\chi_{m^K\xi}$ is not constant.
-Proposition~\ref{prop:charpoly} (valid for every prime) gives $(P-2I)D^K\chi_\xi\ne0$; since $D$
-has real entries, the same holds for the real part.
+Proposition~\ref{prop:charpoly} (valid for every prime) gives $(P-2I)D^K\chi_\xi\ne0$. Taking
+real parts gives $D^K(\operatorname{Re}\chi_\xi)=L^K\cos(2\pi m^K\xi r/N)+\text{const}$, which
+is non-constant (the cosine equals $1$ at $r=0$ and is $<1$ at $r=1$, because
+$m^K\xi\not\equiv0\pmod N$),
+so $(P-2I)D^K(\operatorname{Re}\chi_\xi)\ne0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorems~\ref{thm:J} and~\ref{thm:jordan}]
@@ -364,10 +372,13 @@ has real entries, the same holds for the real part.
 (3)$\Rightarrow$(1). If $k<\kJ$ and $(P-2I)D^k=0$, then
 $(P-2I)D^{\kJ-1}=D^{\kJ-1-k}(P-2I)D^k=0$, contradicting Theorem~\ref{thm:witness} if $s<a$ and
 Proposition~\ref{prop:czero} if $s=a$ (when $\kJ=1$ there is nothing to prove, as $P\ne2I$). For
-Theorem~\ref{thm:jordan}, (1) and (2) are Proposition~\ref{prop:charpoly}; the factor
-$x^{L_a}-1=x^L-1$ occurs, so every $\Phi_n$ with $n\mid L$ divides the minimal polynomial. Since
-$(x-2)(x^L-1)^{\kJ}$ annihilates $P$ and $(x-2)(x^L-1)^{\kJ-1}$ does not, and $x^L-1$ is
-squarefree, we get $1\le \mu_n\le\kJ=\max_n\mu_n$. Part (4) follows, since $\min(a,w+s)\le e$ iff
+Theorem~\ref{thm:jordan}, (1) and (2) are Proposition~\ref{prop:charpoly}. Since $P$ is
+rational, its minimal polynomial over $\C$ lies in $\Q[x]$, and it divides
+$(x-2)(x^L-1)^{\kJ}$, which annihilates $P$ by Theorem~\ref{thm:J}. As $2$ is an eigenvalue and
+each $\Phi_n$ ($n\mid L$) is irreducible over $\Q$, it has the form
+$(x-2)\prod_{n\mid L}\Phi_n(x)^{\mu_n}$ with $0\le\mu_n\le\kJ$. The factor $x^{L_a}-1=x^L-1$ occurs in
+$\det(xI-P)$, so $\mu_n\ge1$ for all $n\mid L$. Since $(x-2)(x^L-1)^{\kJ-1}$ does not
+annihilate $P$ and $x^L-1$ is squarefree, we get $1\le \mu_n\le\kJ=\max_n\mu_n$. Part (4) follows, since $\min(a,w+s)\le e$ iff
 $e=a$ or $w+s\le e$.
 \end{proof}
 
@@ -379,8 +390,10 @@ because $Ke<a'$. If $ie\ge a''$, then $z=m^i\xi c\equiv0$ and $G(z)=L$. If $ie<a
 $b=a''-ie\in[1,a'']$, so $z=p^{a-b}z'$ with $z'$ a unit and, with $\zeta_b=\exp(2\pi i/p^b)$,
 $G(z)=(L/L_1)\sum_{y\in z'\Delta_b}\zeta_b^{\,y}$, where $\Delta_b=\langle d\bmod p^b\rangle$ has
 $L_1$ elements because $b\le w$. In $\Z[\zeta_b]$ every $\zeta_b^{\,y}\equiv1$ modulo the prime
-$(1-\zeta_b)$, which lies over $p$; so the sum is $\equiv L_1\not\equiv0$, and $G(z)\ne0$. For
-odd $p$ the real part $\cos(2\pi p^{a-a'}r/p^a)$ is a real witness.
+$(1-\zeta_b)$, which lies over $p$; so the sum is $\equiv L_1\not\equiv0$, and $G(z)\ne0$. For odd $p$, $\chi_{\pm m^K\xi}$ are distinct non-trivial characters (as
+$2m^K\xi\not\equiv0\pmod N$), so $\operatorname{Re}(\alpha\chi_{m^K\xi})$ is non-constant for
+every $\alpha\ne0$, and taking $\xi=p^{a-a'}$ gives the real witness
+$\cos(2\pi p^{a-a'}r/p^a)$.
 \end{remark}
 
 \section{Consequences}\label{sec:cons}
@@ -452,7 +465,7 @@ diagonal blocks $W$ and $\omega_0$ times a permutation, gives
  \det(xI-P_\omega)=(x-W)\prod_{j=1}^a\bigl(x^{L_j}-\omega_0^{L_j}\bigr)^{\varphi(p^j)/L_j}.
 \]
 As every $L_j$ divides $L=L_a$, the eigenvalue $W$ is simple iff $W^L\ne\omega_0^L$, and then
-$\ker(P_\omega-WI)=V_0$. If moreover $\omega_0\omega_1\ne0$, the leading term in
+$\ker_\C(P_\omega-WI)=\C\one$. If moreover $\omega_0\omega_1\ne0$, the leading term in
 \eqref{eq:leading} becomes $(\omega_0^{L-1}\omega_1)^KD_1^K$, a non-zero multiple of the one
 above, so the witnesses of Theorem~\ref{thm:witness} and Proposition~\ref{prop:czero} still work.
 Hence, for $\omega_0\omega_1\ne0$ and $W^L\ne\omega_0^L$ (for example positive weights), the least
@@ -473,8 +486,9 @@ $2>\kJ=1$, because $\ord_83=\ord_43$.
 \begin{conjecture}[Jordan exponents]\label{conj:en}
 Assume $s<a$. For $n\mid L$ let $v_n=\max\{v<a:\ n\mid L_{a-v}\}$. Then
 \[
-  \mu_n=\min\Bigl(\Bigl\lceil\frac{v_n+1}{e}\Bigr\rceil,\ 1+\Bigl\lfloor\frac{\max(0,\,w-1+s-(a-1-v_n))}{e}\Bigr\rfloor\Bigr).
+  \mu_n=\min\Bigl(\Bigl\lceil\frac{v_n+1}{e}\Bigr\rceil,\ 1+\Bigl\lfloor\frac{\max(0,\,w-1+s-(a-1-v_n))}{e}\Bigr\rfloor\Bigr),
 \]
+with the second term understood as $\infty$ if $w=\infty$.
 \end{conjecture}
 
 The conjecture was fitted to, and agrees with, all $9{,}327$ exponents in the $2{,}422$ certified
@@ -552,7 +566,8 @@ $\Psi_{\mathbf i}(L)g\in V_{h_0}$ with $h_0=h_1-e_{i_1}=b_1+s_{i_1}-e_{i_1}\le w
 and $h_0\le h-e_{i_1}$; so $\Psi_{\mathbf i}(L)g\in V_{\nu^*(h)}$. Summing over words,
 $D(F_h)\subseteq V_{\nu^*(h)}$. As $\nu^*$ is non-decreasing and
 $D\one=(W^L-\omega_0^L)\one$, \eqref{eq:split} gives $D(V_h)\subseteq V_{\nu^*(h)}$. Since
-$\nu^*(h)\le h-\min_ie_i$, iterating reaches $V_0$, and $(P-WI)V_0=0$.
+$\nu^*(h)\le\max(0,\,h-\min_ie_i)$, we have $\nu^*(h)<h$ for all $h\ge1$, so iterating reaches
+$V_0$, and $(P-WI)V_0=0$.
 \end{proof}
 
 This is only an upper bound, and (S) cannot be dropped: for $p=3$, $a=4$, $d\in\{4,5,7\}$

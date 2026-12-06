@@ -6,8 +6,8 @@ PAPER = paper/main
 all: pdf check
 
 pdf:
-	cd paper && pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null && \
-	  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+	cd paper && for i in 1 2 3; do \
+	  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null || exit 1; done
 	@echo "built $(PAPER).pdf"
 
 # Fast checks (about 10 s).
