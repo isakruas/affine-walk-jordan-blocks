@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Largest Jordan blocks of affine random walks modulo prime powers"
+authors:
+  - family-names: Ruas
+    given-names: Isak Paulo de Andrade
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/isakruas/affine-walk-jordan-blocks"

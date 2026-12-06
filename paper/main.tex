@@ -1,0 +1,779 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\kJ}{\kappa}
+
+\title{Largest Jordan blocks of affine random walks modulo prime powers}
+\author{Isak Paulo de Andrade Ruas}
+\date{December 2026}
+\subjclass[2020]{Primary 60J10; Secondary 11A07, 11B83, 15A21}
+\keywords{Affine random walk, Jordan block, minimal polynomial, lifting the exponent, Collatz map,
+Wieferich prime}
+\hypersetup{pdftitle={Largest Jordan blocks of affine random walks modulo prime powers},
+  pdfauthor={Isak Paulo de Andrade Ruas}}
+
+\begin{document}
+
+\begin{abstract}
+Let $p$ be an odd prime, let $p\nmid d$ and $p\mid m$, and let $Q$ be the random walk on
+$\Z/p^a\Z$ that moves $r$ to $d^{-1}r$ or to $d^{-1}(mr+c)$, each with probability $\tfrac12$.
+For $d=2$ and $m+c$ even this is the residue chain modulo $p^a$ of the generalized Collatz map
+$x\mapsto x/2$, $(mx+c)/2$; for $(m,c)=(3,1)$ it is the Collatz chain. Put $P=2Q$ and
+$L=\ord_{p^a}(d)$. We prove that the least $k$ with $(P-2I)(P^L-I)^k=0$ is
+$\lceil \min(a,\,w+s)/e\rceil$, where $e=\min(v_p(m),a)$, $s=\min(v_p(c),a)$ and
+$w=v_p(d^{\ord_p d}-1)$ is a lifting-the-exponent defect; this holds for every $c$. Together
+with the characteristic polynomial, which extends Pratiher's computation for the Collatz chain,
+this gives the size of the largest Jordan block of $P$ and an exact criterion for
+diagonalizability. The Collatz chain modulo $3^a$ is diagonalizable for every $a$, and its
+stationary law $\pi$ satisfies the exact restart identity
+$Q^L=2^{-L}I+(1-2^{-L})\one\pi^{\mathsf T}$ with $L=\varphi(3^a)$, an operator form of Tao's
+result that $(2^L-1)\pi$ is an integer vector. For $x\mapsto x/2$, $(px+1)/2$ the obstruction to
+diagonalizability is that $p$ is a base-$2$ Wieferich prime. With several contracting branches we
+prove an upper bound under a condition on the shifts, and show that the index then depends on the
+shifts.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{Setting} Fix an odd prime $p$, an integer $a\ge1$ and $N=p^a$. Let $d,m,c\in\Z$ with
+$p\nmid d$ and $p\mid m$, and put $\lambda=d^{-1}\bmod N$. On the space $\F$ of functions
+$f:\Z/N\to\Q$ consider
+\[
+  (Pf)(r)=f(\lambda r)+f(\lambda(mr+c)),\qquad D:=P^L-I,\qquad L:=\ord_N(d).
+\]
+(Extending scalars to $\C$ changes none of the statements below.) The matrix $Q=P/2$ is the
+transition matrix of the two-branch affine random walk $r\mapsto\lambda r$ or
+$r\mapsto\lambda(mr+c)$, each with probability $\tfrac12$. When $d=2$ and $m+c$ is even, this is
+the residue chain modulo $p^a$ of the generalized Collatz map $x\mapsto x/2$ ($x$ even),
+$x\mapsto(mx+c)/2$ ($x$ odd) \cite{Lag85}: the parity of a uniform integer is independent of its
+residue modulo $p^a$. For $(p,d,m,c)=(3,2,3,1)$ it is the Collatz chain modulo $3^a$, and $Q$ is
+the matrix $Q_T(3^a)$ of Matthews \cite{Mat} for the Collatz map $T$ (we checked this entrywise for
+$a\le3$). For $d\ne2$ the walk is not the residue chain of a generalized Collatz map, which with
+divisor $d$ has $d$ branches \cite{Mat,Ven}; such chains are the multi-branch walks of
+Section~\ref{sec:multi}.
+
+Put $e=\min(v_p(m),a)\ge1$, $s=\min(v_p(c),a)$, $L_b=\ord_{p^b}(d)$ for $0\le b\le a$ (so
+$L_0=1$ and $L_a=L$), and $w=v_p(d^{L_1}-1)\in\{1,2,\dots\}\cup\{\infty\}$. The value of $w$
+depends on the integer $d$, but only $\min(w,a)$ enters below, and $\min(w,a)$ depends only on
+$d\bmod N$. Define
+\[
+  \kJ:=\Bigl\lceil\frac{\min(a,\,w+s)}{e}\Bigr\rceil
+  =\min\Bigl(\Bigl\lceil\frac ae\Bigr\rceil,\ 1+\Bigl\lfloor\frac{w-1+s}{e}\Bigr\rfloor\Bigr).
+\]
+The two expressions agree because $x\mapsto\lceil x/e\rceil$ is non-decreasing and
+$\lceil n/e\rceil=1+\lfloor (n-1)/e\rfloor$ for integers $n\ge1$.
+
+\begin{theorem}[Index]\label{thm:J}
+For $k\ge0$ the following are equivalent:
+\begin{enumerate}
+\item $(P-2I)(P^L-I)^k=0$;
+\item $(P^L-I)^kf$ is constant for every $f\in\F$;
+\item $k\ge\kJ$.
+\end{enumerate}
+In particular the least $k\ge1$ with $(P-2I)(P^L-I)^k=0$ is $\kJ$.
+\end{theorem}
+
+We call the least $k\ge1$ with $(P-2I)(P^L-I)^k=0$ the \emph{index} of $P$, and use the same
+word for the weighted and multi-branch operators below. The upper bound $(P-2I)D^{\kJ}=0$ is an identity of integer matrices and hence holds over every
+commutative ring (Remark~\ref{rem:scope}).
+
+\begin{theorem}[Largest Jordan block]\label{thm:jordan}
+Over $\C$:
+\begin{enumerate}
+\item the characteristic polynomial is
+  $\displaystyle \det(xI-P)=(x-2)\prod_{j=1}^{a}(x^{L_j}-1)^{\varphi(p^j)/L_j}$;
+\item the eigenvalue $2$ is simple with eigenvector $\one$, every other eigenvalue is an
+  $L$-th root of unity, and every $L$-th root of unity occurs;
+\item the minimal polynomial is $(x-2)\prod_{n\mid L}\Phi_n(x)^{\mu_n}$ with
+  $1\le \mu_n\le\kJ$ and $\max_n \mu_n=\kJ$; so the largest Jordan block of $P$ has size $\kJ$;
+\item $P$ is diagonalizable iff $\kJ=1$ iff $e=a$ or $w+s\le e$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Motivation} All eigenvalues of the stochastic matrix $Q$ other than $1$ have modulus
+exactly $\tfrac12$ (Theorem~\ref{thm:jordan}), so the spectral gap is $\tfrac12$ whatever $a$ is.
+Let $\pi$ be the stationary law. Since $Q^t-\one\pi^{\mathsf T}=(Q-\one\pi^{\mathsf T})^t$ for
+$t\ge1$, the size $\kJ$ of the largest Jordan block governs the transient: for fixed parameters,
+$\|Q^t-\one\pi^{\mathsf T}\|\asymp t^{\kJ-1}2^{-t}$ as $t\to\infty$. For the Collatz chain
+modulo $3^a$, Pratiher \cite[Thm.~5.3]{Pra} shows that the total-variation mixing time lies
+between $a\log_2\tfrac32-O(1)$ and $2a+O(\sqrt a)$, so it grows with $a$ although the gap does
+not; he attributes this to $Q$ being ``highly non-normal'' \cite[Rem.~5.2]{Pra}.
+Corollary~\ref{cor:collatz} shows that this non-normality does not come from Jordan blocks: the
+Collatz chain is diagonalizable for every $a$, so the slow mixing comes from a badly conditioned
+eigenbasis. In general $\kJ$ can be as large as $a$, and Theorem~\ref{thm:J} says exactly when.
+The restart identity of Corollary~\ref{cor:restart} is exact, but it says little about mixing
+itself, since $L$ (for Collatz $L=2\cdot3^{a-1}$) is far larger than the mixing time. Its content
+is algebraic: after one full period of the multiplier, the walk is an exact mixture of ``stay
+where you were'' and ``restart from $\pi$''.
+
+\subsection*{What is known and what is new} For the Collatz chain, the characteristic polynomial
+is due to Pratiher \cite[Thm.~5.1]{Pra}, who also identifies $\pi$ with the law of Tao's Syracuse
+random variable \cite[Prop.~4.2]{Pra}; the integrality of $(2^L-1)\pi$ is due to Tao \cite{TaoB}.
+Proposition~\ref{prop:charpoly} extends Pratiher's computation to all parameters, with a
+self-contained proof. New here are the index formula and its sharpness with an explicit witness
+(Theorems~\ref{thm:J} and~\ref{thm:witness}), the largest Jordan block and the diagonalizability
+criterion (Theorem~\ref{thm:jordan}), the restart identity for $a\ge2$
+(Corollaries~\ref{cor:restart} and~\ref{cor:collatz}), and the role of the lifting-the-exponent
+defect (Corollary~\ref{cor:wief}). Section~\ref{sec:related} compares with the literature in
+detail.
+
+\subsection*{Organization} Section~\ref{sec:upper} proves the upper bound and
+Section~\ref{sec:lower} the lower bound. Section~\ref{sec:cons} draws the consequences: the
+restart criterion (Corollary~\ref{cor:restart}), the Collatz case (Corollary~\ref{cor:collatz}),
+the lifting-the-exponent case (Corollary~\ref{cor:wief}), weights, other rings and $p=2$
+(Remark~\ref{rem:scope}), and a conjecture on all Jordan exponents.
+Section~\ref{sec:multi} treats several contracting branches, where the shifts matter.
+Appendix~\ref{sec:checks} lists the exact computations.
+
+\subsection*{Verification} All proofs are given in full. Statements supported only by computation
+are labelled \emph{Conjecture} or \emph{Observation}. Every proved statement was also checked
+against exact computations (Appendix~\ref{sec:checks}). The upper bound (Section~\ref{sec:upper})
+and the lower bound for $s<a$ (Lemma~\ref{lem:digits}, Theorem~\ref{thm:witness}) were each
+re-derived independently, and each is tested by two exact-arithmetic checkers that share no code;
+the other arguments were checked by exact computation only.
+
+\section{Preliminaries}
+
+\subsection*{Levels} For $0\le h\le a$ let $V_h\subseteq\F$ be the functions of
+$r\bmod p^h$; so $V_0$ is the constants, $V_a=\F$, and we put $V_x:=V_0$ for $x\le0$.
+For $1\le h\le a$ let $S_hg(r)=\sum_{\beta<p}g(r+\beta p^{h-1})$ (the fibre sum) and
+$F_h=\{g\in V_h: S_hg=0\}$. Since $p^{-1}S_h$ is a projection of $V_h$ onto $V_{h-1}$,
+\begin{equation}\label{eq:split}
+  V_h=V_{h-1}\oplus F_h,\qquad V_h=V_0\oplus F_1\oplus\dots\oplus F_h .
+\end{equation}
+
+\subsection*{Operators} Put $(M_uf)(r)=f(ur)$ and $(X_\gamma f)(r)=f(mr+\gamma)$. Then
+$P=(I+X_c)M_\lambda$ and $M_\lambda X_\gamma=X_{d\gamma}M_\lambda$. Moving every $M_\lambda$ to
+the right and using $M_\lambda^L=I$,
+\begin{equation}\label{eq:product}
+  P^L=(I+X_c)(I+X_{dc})\cdots(I+X_{d^{L-1}c}),\qquad
+  D=\sum_{j\ge1}\Psi_j(L),
+\end{equation}
+where $\Psi_j(t)=\sum_{0\le t_1<\dots<t_j<t}X_{d^{t_1}c}\cdots X_{d^{t_j}c}$ and $\Psi_0=I$.
+Splitting according to whether $t_l=t$ gives
+$\Psi_l(t+1)=\Psi_l(t)+\Psi_{l-1}(t)X_{d^tc}$, hence, for every integer $\tau\ge1$,
+\begin{equation}\label{eq:telescope}
+  \Psi_l(t+\tau)-\Psi_l(t)=\sum_{t'=t}^{t+\tau-1}\Psi_{l-1}(t')\,X_{d^{t'}c}.
+\end{equation}
+
+\begin{lemma}\label{lem:level}
+$X_\gamma(V_h)\subseteq V_{h-e}$; if $h>e$ then $X_\gamma(F_h)\subseteq F_{h-e}$.
+Consequently $\Psi_j(t)(V_h)\subseteq V_{h-je}$ and $D(V_h)\subseteq V_{h-e}$.
+\end{lemma}
+
+\begin{proof}
+For $h\le e$ there is nothing to prove, since $p^h\mid m$ and $X_\gamma g$ is constant. For
+$h>e$: if $r\equiv r'\pmod{p^{h-e}}$ then $mr\equiv mr'\pmod{p^h}$. Moreover $e<a$, so
+$m=p^em'$ with $p\nmid m'$, and
+$S_{h-e}(X_\gamma g)(r)=\sum_\beta g(mr+\gamma+\beta m'p^{h-1})=(S_hg)(mr+\gamma)$.
+\end{proof}
+
+\begin{lemma}[Lifting the exponent; cf.\ {\cite[Ch.~4, \S1]{IR}}]\label{lem:lte}
+For $b\ge1$, $L_b=L_1p^{\max(0,b-w)}$; in particular $L_b\mid L_{b'}$ for $0\le b\le b'$, and
+$L_b=pL_{b-1}$ iff $b\ge w+1$. If $b\ge w+1$, the residues $d^{\,iL_{b-1}}\bmod p^b$,
+$0\le i<p$, are exactly $1+\beta p^{b-1}$, $0\le\beta<p$. If $1\le b\le w$, then $L_b=L_1$ and
+reduction modulo $p$ is injective on $\langle d\bmod p^b\rangle$.
+\end{lemma}
+
+\begin{proof}
+For $x\equiv1\pmod p$, $x\ne1$, and $p$ odd, $v_p(x^n-1)=v_p(x-1)+v_p(n)$: for $p\nmid n$ the
+quotient $(x^n-1)/(x-1)\equiv n\not\equiv0\pmod p$, and the factor $1+x+\dots+x^{p-1}$ has
+valuation exactly $1$ because $p\mid\binom p2$. Apply this to $x=d^{L_1}$ (if $d^{L_1}=1$, then $w=\infty$ and $L_b=L_1$ for every $b$). If $b\ge w+1$ then
+$v_p(d^{L_{b-1}}-1)=b-1$, so $d^{L_{b-1}}=1+up^{b-1}$ with $p\nmid u$, and
+$(1+up^{b-1})^i\equiv1+iup^{b-1}\pmod{p^b}$. If $b\le w$, the group $\langle d\bmod p^b\rangle$
+has $L_1$ elements and surjects onto $\langle d\bmod p\rangle$, which also has $L_1$ elements.
+\end{proof}
+
+\begin{proposition}[Characteristic polynomial]\label{prop:charpoly}
+For all $d,m,c$ with $p\nmid d$, $p\mid m$ (here $p$ may be any prime),
+$\det(xI-P)=(x-2)\prod_{j=1}^{a}(x^{L_j}-1)^{\varphi(p^j)/L_j}$. Hence $2$ is a simple
+eigenvalue, $\ker(P-2I)=V_0$, and for every $k$:
+$(P-2I)D^k=0$ iff $D^k(\F)\subseteq V_0$.
+\end{proposition}
+
+\begin{proof}
+Over $\C$ let $\chi_\xi(r)=\exp(2\pi i\xi r/N)$ for $\xi\in\Z/N$. Then
+$P\chi_\xi=\chi_{\lambda\xi}+\exp(2\pi i\lambda\xi c/N)\,\chi_{\lambda m\xi}$, and $\lambda m\xi$
+has strictly larger valuation than $\xi$ (or is $0$). Ordering the characters by
+$v=v_p(\xi)$, $P$ is block triangular. On $\xi=0$ the diagonal block is $2$. On
+$\{\xi:v_p(\xi)=v\}$, $v<a$, it is the permutation $\xi\mapsto\lambda\xi$. Writing
+$\xi=p^v\xi'$ with $\xi'$ a unit modulo $p^{a-v}$, we have $\lambda^t\xi=\xi$ iff
+$\lambda^t\equiv1\pmod{p^{a-v}}$, so multiplication by $\lambda$ acts freely and every cycle has
+length $\ord_{p^{a-v}}(\lambda)=L_{a-v}$. A cycle of length $\ell$ has characteristic polynomial
+$x^\ell-1$, and there are $\varphi(p^{a-v})$ characters of valuation $v$. Since $2$ is not a root
+of unity it is simple, so $\ker(P-2I)=\C\one$. Finally
+$(P-2I)D^k=0$ iff $D^k\F\subseteq\ker(P-2I)=V_0$.
+\end{proof}
+
+For the Collatz chain this is Pratiher's computation \cite[Thm.~5.1]{Pra}, which uses the same
+block triangularization; the proof above is self-contained. A maximum principle along the
+contracting branch also gives $\ker(P-2I)=V_0$.
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{lemma}[Fibre sweep]\label{lem:sweep}
+Let $1\le h\le a$ with $b:=h-s\ge w+1$ and $\tau_0=L_{b-1}$. For $g\in F_h$ and $t_0\ge0$,
+$\sum_{i=0}^{p-1}X_{d^{t_0+i\tau_0}c}\,g=0$.
+\end{lemma}
+
+\begin{proof}
+Here $s\le h-2<a$, so $c=p^sc'$ with $p\nmid c'$. By Lemma~\ref{lem:lte},
+$d^{i\tau_0}\equiv1+\beta_ip^{b-1}\pmod{p^b}$ with $\{\beta_i\}=\Z/p$, so
+$mr+d^{t_0+i\tau_0}c\equiv y+\beta_id^{t_0}c'p^{h-1}\pmod{p^h}$ with $y=mr+d^{t_0}c$. These
+run once through the fibre of $y$, so the sum at $r$ is $(S_hg)(y)=0$.
+\end{proof}
+
+For $b\le w$ the translates do not sweep the fibre: for $2\le b\le w$ they all coincide modulo
+$p^h$, and for $b=1$ they meet it in only $L_1<p$ classes. This is the lifting-the-exponent
+defect. For the Collatz map the lemma is the triple cancellation used by Tao \cite{TaoB}.
+
+\begin{lemma}[Periodicity]\label{lem:period}
+If $l\ge1$, $1\le h\le a$ and $h-s-(l-1)e\ge w+1$, then
+$\Psi_l(t+L_{h-s})g=\Psi_l(t)g$ for all $g\in F_h$ and $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+Induction on $l$. Put $b=h-s$ and $\tau_0=L_{b-1}$, so $L_b=p\tau_0$. First,
+$\Psi_{l-1}(t'+\tau_0)X_\gamma g=\Psi_{l-1}(t')X_\gamma g$ for all $\gamma,t'$. This is trivial
+for $l=1$. For $l\ge2$ we have $h>e$ and $X_\gamma g\in F_{h-e}$ (Lemma~\ref{lem:level}); the pair
+$(l-1,h-e)$ satisfies the hypothesis, so $\Psi_{l-1}(\cdot)X_\gamma g$ has period $L_{b-e}$,
+which divides $\tau_0$. Now write $t'=t+\sigma+i\tau_0$ ($0\le \sigma<\tau_0$, $0\le i<p$) in
+\eqref{eq:telescope} with $\tau=p\tau_0$:
+\[
+ \Psi_l(t+p\tau_0)g-\Psi_l(t)g=\sum_{\sigma<\tau_0}\Psi_{l-1}(t+\sigma)\sum_{i<p}X_{d^{t+\sigma+i\tau_0}c}\,g=0
+\]
+by Lemma~\ref{lem:sweep}.
+\end{proof}
+
+Since $L_{h-s}\mid L$ and $\Psi_l(0)=0$ for $l\ge1$, Lemma~\ref{lem:period} gives
+$\Psi_j(L)g=0$ whenever $g\in F_h$ and $h-s-(j-1)e\ge w+1$.
+
+\begin{theorem}[Level drop]\label{thm:drop}
+$D(V_h)\subseteq V_{\nu(h)}$ with $\nu(h)=\max\bigl(0,\min(h,w+s)-e\bigr)$.
+Hence $D^{\kJ}(\F)\subseteq V_0$ and $(P-2I)D^{\kJ}=0$.
+\end{theorem}
+
+\begin{proof}
+Let $g\in F_h$ and $\eta=w+s$. By \eqref{eq:product} and Lemma~\ref{lem:level},
+$Dg=\sum_j\Psi_j(L)g$ with $\Psi_j(L)g\in V_{h-je}$. If $h\le \eta$ this gives
+$Dg\in V_{h-e}$. If $h>\eta$, the terms with $(j-1)e<h-\eta$ vanish by the remark above, and the
+others lie in $V_{h-je}\subseteq V_{\eta-e}$. So $D(F_h)\subseteq V_{\nu(h)}$. As $\nu$ is
+non-decreasing and $D(V_0)\subseteq V_0$, \eqref{eq:split} gives $D(V_h)\subseteq V_{\nu(h)}$.
+Starting from $V_a$, one step reaches $V_{\min(a,\eta)-e}$ and every further step lowers the
+level by at least $e$, so $\kJ$ steps reach $V_0$. Finally $(P-2I)V_0=0$.
+\end{proof}
+
+The proof uses only integer-valued functions and finite sums. It covers $s=a$: then $h\le\eta$
+for every $h$, and only Lemma~\ref{lem:level} is used.
+
+\section{The lower bound}\label{sec:lower}
+
+In Lemma~\ref{lem:digits} and Theorem~\ref{thm:witness} we assume $s<a$, i.e.\
+$c\not\equiv0\pmod N$; the case $s=a$ is Proposition~\ref{prop:czero}.
+Let $K=\kJ-1$, $a'=\min(a,w+s)$ and $a''=a'-s=\min(a-s,w)\ge1$; so $Ke<a'\le(K+1)e$. Assume
+$K\ge1$. Then $e<a$ and $m=p^eu_m$ with $p\nmid u_m$. Let $\Delta=\langle d\rangle\le(\Z/N)^\times$.
+
+Expanding $P^L$ over words $u\in\{0,1\}^L$ gives $P^Lf=\sum_uf\circ\rho_u$ with
+$\rho_u(r)=m^{|u|}r+b_u$. Hence $D=\sum_{j\ge1}D_j$ with
+$D_jf(r)=\sum_{|u|=j}f(m^jr+b_u)$ (so $D_j=\Psi_j(L)$); a word with one letter in position $t$
+gives $r\mapsto mr+d^tc$, so $D_1f(r)=\sum_{y\in \Delta}f(mr+cy)$. By the argument of
+Lemma~\ref{lem:level}, $D_j(V_x)\subseteq V_{x-je}$. Expanding $D^K$, every word other than
+$D_1^K$ has total degree $\ge K+1$, so for $f\in V_{a'}$ (with values in $\Q$ or $\C$)
+\begin{equation}\label{eq:leading}
+  D^Kf-D_1^Kf\in V_{a'-(K+1)e}=V_0,\qquad
+  D_1^Kf(r)=\sum_{y\in \Delta^K}f\Bigl(m^Kr+c\sum_{i<K}m^iy_i\Bigr).
+\end{equation}
+
+\begin{lemma}[Digits]\label{lem:digits}
+Let $\mathcal I=\{i<K: ie<a''\}$, $\Delta''=\langle d\bmod p^{a''}\rangle$ and
+$\Sigma:(\Delta'')^{\mathcal I}\to\Z/p^{a''}$, $\Sigma(y)=\sum_{i\in\mathcal I}m^iy_i$. Then $\Sigma$ is injective, and
+its image $\mathcal T$ meets each fibre of $\Z/p^{a''}\to\Z/p^{a''-1}$ in at most
+$L_1\le p-1$ points.
+\end{lemma}
+
+\begin{proof}
+Let $y\ne y'$ and let $i_0$ be the first index where they differ. Since $a''\le w$,
+Lemma~\ref{lem:lte} makes $y_{i_0}-y'_{i_0}$ a unit, so
+$v_p(\Sigma(y)-\Sigma(y'))=i_0e<a''$. Two distinct points of one fibre differ with valuation
+$a''-1$, so their tuples first differ at $i_0=(a''-1)/e$, which is $\max\mathcal I$; hence they differ
+only there, and the fibre injects into $\Delta''$, of order $L_1$.
+\end{proof}
+
+\begin{theorem}[Explicit witness]\label{thm:witness}
+Assume $s<a$ and $K\ge1$. Let $x_0=c(1+m+\dots+m^{K-1})$ and $f=\one_{x_0+p^{a'}\Z}\in V_{a'}$.
+Then $D^Kf$ takes exactly two values, which differ by $\Gamma=L^{K-|\mathcal I|}(L/L_1)^{|\mathcal I|}$, and is not
+constant on the points $r_j=jp^{a'-Ke-1}$, $0\le j<p$. Hence $(P-2I)D^K\ne0$.
+\end{theorem}
+
+\begin{proof}
+The map $\iota:\Z/p^{a''}\to\Z/p^{a'}$, $t\mapsto ct$, is well defined and injective. Modulo
+$p^{a''}$ only the indices in $\mathcal I$ survive in $\sum m^iy_i$, and $\Delta\to \Delta''$ has fibres of
+size $L/L_1$ (Lemma~\ref{lem:lte}). By \eqref{eq:leading} and Lemma~\ref{lem:digits},
+$D_1^Kf=\Gamma\cdot\one_\Omega$ with $\Omega=\{r:x_0-m^Kr\in\iota(\mathcal T)\}$, and
+$D^Kf=D_1^Kf+\text{const}$. Now $0\in\Omega$, since $x_0=\iota(\Sigma(1,\dots,1))$, and
+$x_0-m^Kr_j=\iota\bigl(\Sigma(1,\dots,1)+x_jp^{a''-1}\bigr)$ with
+$x_j\equiv-ju_m^K(c/p^s)^{-1}\pmod p$, which runs over $\Z/p$. By Lemma~\ref{lem:digits} at least
+$p-L_1\ge1$ of the $r_j$ lie outside $\Omega$. So $D^Kf$ is not constant, and
+Proposition~\ref{prop:charpoly} gives $(P-2I)D^Kf\ne0$.
+\end{proof}
+
+\begin{proposition}[The case $c\equiv0$]\label{prop:czero}
+Let $p$ be any prime, $s=a$ and $e<a$, so $\kJ=\lceil a/e\rceil\ge2$, and put $K=\kJ-1$. For a unit
+$\xi\in(\Z/N)^\times$ and $\chi_\xi(r)=\exp(2\pi i\xi r/N)$,
+$D^K\chi_\xi=L^K\chi_{m^K\xi}+\text{const}$, and $\chi_{m^K\xi}$ is not constant. Hence
+$(P-2I)D^K\ne0$, and the real part of $\chi_\xi$ is a real witness.
+\end{proposition}
+
+\begin{proof}
+Since $c\equiv0$, every $X_{d^tc}$ equals $X_0$, and \eqref{eq:product} gives
+$D=(I+X_0)^L-I=\sum_{j\ge1}\binom LjX_0^j$. As $X_0\chi_\theta=\chi_{m\theta}$ for every $\theta$,
+$D^K\chi_\xi$ is a sum of terms $\prod_i\binom L{j_i}\,\chi_{m^{J}\xi}$ with $J=j_1+\dots+j_K\ge K$.
+The only term with $J=K$ has all $j_i=1$ and coefficient $L^K$. Since $e<a$ we have $v_p(m)=e$, so
+for $J\ge K+1$ the frequency $m^J\xi$ has valuation $\ge(K+1)e\ge a$, i.e.\ it is $0$ and
+$\chi_0=\one$. The frequency $m^K\xi$ has valuation $Ke<a$, so $\chi_{m^K\xi}$ is not constant.
+Proposition~\ref{prop:charpoly} (valid for every prime) gives $(P-2I)D^K\chi_\xi\ne0$; since $D$
+has real entries, the same holds for the real part.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:J} and~\ref{thm:jordan}]
+(1)$\Leftrightarrow$(2) is Proposition~\ref{prop:charpoly}. Theorem~\ref{thm:drop} gives
+(3)$\Rightarrow$(1). If $k<\kJ$ and $(P-2I)D^k=0$, then
+$(P-2I)D^{\kJ-1}=D^{\kJ-1-k}(P-2I)D^k=0$, contradicting Theorem~\ref{thm:witness} if $s<a$ and
+Proposition~\ref{prop:czero} if $s=a$ (when $\kJ=1$ there is nothing to prove, as $P\ne2I$). For
+Theorem~\ref{thm:jordan}, (1) and (2) are Proposition~\ref{prop:charpoly}; the factor
+$x^{L_a}-1=x^L-1$ occurs, so every $\Phi_n$ with $n\mid L$ divides the minimal polynomial. Since
+$(x-2)(x^L-1)^{\kJ}$ annihilates $P$ and $(x-2)(x^L-1)^{\kJ-1}$ does not, and $x^L-1$ is
+squarefree, we get $1\le \mu_n\le\kJ=\max_n\mu_n$. Part (4) follows, since $\min(a,w+s)\le e$ iff
+$e=a$ or $w+s\le e$.
+\end{proof}
+
+\begin{remark}[Second proof via Gauss periods]\label{rem:gauss}
+For $s<a$ one can also take $f=\chi_\xi$ with $v_p(\xi)=a-a'$, so $\chi_\xi\in V_{a'}$. By
+\eqref{eq:leading}, $D^K\chi_\xi=\prod_{i<K}G(m^i\xi c)\,\chi_{m^K\xi}+\text{const}$ with the
+Gauss periods $G(z)=\sum_{y\in \Delta}\exp(2\pi izy/N)$, and $\chi_{m^K\xi}$ is not constant
+because $Ke<a'$. If $ie\ge a''$, then $z=m^i\xi c\equiv0$ and $G(z)=L$. If $ie<a''$, put
+$b=a''-ie\in[1,a'']$, so $z=p^{a-b}z'$ with $z'$ a unit and, with $\zeta_b=\exp(2\pi i/p^b)$,
+$G(z)=(L/L_1)\sum_{y\in z'\Delta_b}\zeta_b^{\,y}$, where $\Delta_b=\langle d\bmod p^b\rangle$ has
+$L_1$ elements because $b\le w$. In $\Z[\zeta_b]$ every $\zeta_b^{\,y}\equiv1$ modulo the prime
+$(1-\zeta_b)$, which lies over $p$; so the sum is $\equiv L_1\not\equiv0$, and $G(z)\ne0$. For
+odd $p$ the real part $\cos(2\pi p^{a-a'}r/p^a)$ is a real witness.
+\end{remark}
+
+\section{Consequences}\label{sec:cons}
+
+\begin{corollary}[Exact restart]\label{cor:restart}
+Let $Q=P/2$. The following are equivalent: (a) $e=a$ or $w+s\le e$; (b) $P$ is
+diagonalizable; (c) $Q^L=2^{-L}I+(1-2^{-L})\one\pi^{\mathsf T}$, where $\pi$ is the unique
+stationary distribution of $Q$.
+\end{corollary}
+
+\begin{proof}
+(a)$\Leftrightarrow$(b) is Theorem~\ref{thm:jordan}(4). If $\kJ=1$, then $P^L-I=\one\ell^{\mathsf T}$
+for a linear form $\ell$, and applying a stationary $\pi$ (which exists, and is unique since
+$2$ is simple) gives $\ell=(2^L-1)\pi$, i.e.\ (c). Conversely (c) gives
+$(P-2I)(P^L-I)=(2^L-1)(P-2I)\one\pi^{\mathsf T}=0$, so $\kJ=1$.
+\end{proof}
+
+The alternative $e=a$ cannot be dropped: when $m\equiv0\pmod N$ the restart can hold although
+$w+s>e$. For $(p,a,d,m,c)=(3,2,8,0,3)$ it holds, and $w+s=3>e=2$.
+
+\begin{corollary}[Collatz]\label{cor:collatz}
+For $(p,d,m,c)=(3,2,3,1)$ and every $a\ge1$: $e=1$, $s=0$, $w=v_3(2^2-1)=1$, so $\kJ=1$.
+With $L=\varphi(3^a)=2\cdot3^{a-1}$, the minimal polynomial of $P$ is exactly $(x-2)(x^L-1)$,
+$P$ is diagonalizable, and $Q^L=2^{-L}I+(1-2^{-L})\one\pi^{\mathsf T}$. In particular
+$(2^L-1)\pi$ is an integer vector.
+\end{corollary}
+
+For $a=2$, $63\,\pi=(0,8,16,0,11,4,0,2,22)$. The stationary law $\pi$ is the law of Tao's
+Syracuse random variable $\mathrm{Syrac}(\Z/3^a)$ \cite[Prop.~4.2(b)]{Pra} (compare
+\cite[Rem.~1.13]{Tao}); we confirmed this exactly for $a=2,3$. So the integrality of
+$(2^L-1)\pi$ is due to Tao \cite{TaoB}, whose proof rests on the same fibre sweep, and the restart
+identity is an operator-level strengthening of it: $(2^L-1)\pi^{\mathsf T}$ is every row of the
+integer matrix $P^L-I$.
+
+\begin{corollary}[A lifting-the-exponent defect]\label{cor:wief}
+Let $d=2$, $m=p$, $c=1$ (the residue chain of $x\mapsto x/2$, $(px+1)/2$ modulo $p^a$). Then
+$\kJ=\min(a,w)$, and $w\ge2$ iff $2^{p-1}\equiv1\pmod{p^2}$. Hence $P$ is diagonalizable
+modulo every $p^a$ iff $p$ is not a base-$2$ Wieferich prime. More generally, for $e=1$, $s=0$
+and $a=2$, $P$ fails to be diagonalizable iff $p\nmid\ord_{p^2}(d)$.
+\end{corollary}
+
+\begin{proof}
+$w$ is finite since $2^{L_1}\ne1$, and by the proof of Lemma~\ref{lem:lte},
+$v_p(2^{p-1}-1)=w+v_p((p-1)/L_1)=w$. For $a=2$, $\ord_{p^2}(d)\in\{L_1,pL_1\}$, with
+$\ord_{p^2}(d)=L_1$ iff $w\ge2$.
+\end{proof}
+
+The only known base-$2$ Wieferich primes are $1093$ \cite{Mei} and $3511$ \cite{Bee}, and there
+is no other below $6.7\cdot10^{15}$ \cite{DK}. For both, $2^{p-1}\not\equiv1\pmod{p^3}$, so
+$w=2$ exactly, and $\ord_p2=\ord_{p^2}2=364$, resp.\ $1755$; the largest Jordan block therefore
+has size exactly $2$ for every $a\ge2$. This is an illustration of the defect $w$, not a deep
+fact: the Jordan structure sees exactly the lifting-the-exponent defect of $d$, and the base-$2$
+Wieferich primes are where that defect is visible for $d=2$.
+
+\begin{remark}[Scope]\label{rem:scope}
+(i) \emph{Rings.} $(P-2I)D^{\kJ}$ is an integer matrix vanishing over $\Q$, so it vanishes
+over every commutative ring. The lower bound and Theorem~\ref{thm:jordan} are statements in
+characteristic $0$: over $\mathbb F_7$, where $2^6=1$, the Collatz chain modulo $9$ has a
+two-dimensional generalized $2$-eigenspace.
+
+(ii) \emph{Weights.} Let $P_\omega f=\omega_0f(\lambda r)+\omega_1f(\lambda(mr+c))$,
+$W=\omega_0+\omega_1$ and $D_\omega=P_\omega^L-\omega_0^LI=\sum_{j\ge1}\omega_0^{L-j}\omega_1^j\Psi_j(L)$.
+Since the proof of Theorem~\ref{thm:drop} treats each $\Psi_j(L)$ separately and
+$P_\omega\one=W\one$, we get $(P_\omega-WI)D_\omega^{\kJ}=0$ for rational weights. The entries of this matrix
+are polynomials in $\omega_0,\omega_1$ with integer coefficients, so the identity holds for weights
+in any commutative ring. Now take $\omega_0,\omega_1\in\C$. The proof of Proposition~\ref{prop:charpoly}, with
+diagonal blocks $W$ and $\omega_0$ times a permutation, gives
+\[
+ \det(xI-P_\omega)=(x-W)\prod_{j=1}^a\bigl(x^{L_j}-\omega_0^{L_j}\bigr)^{\varphi(p^j)/L_j}.
+\]
+As every $L_j$ divides $L=L_a$, the eigenvalue $W$ is simple iff $W^L\ne\omega_0^L$, and then
+$\ker(P_\omega-WI)=V_0$. If moreover $\omega_0\omega_1\ne0$, the leading term in
+\eqref{eq:leading} becomes $(\omega_0^{L-1}\omega_1)^KD_1^K$, a non-zero multiple of the one
+above, so the witnesses of Theorem~\ref{thm:witness} and Proposition~\ref{prop:czero} still work.
+Hence, for $\omega_0\omega_1\ne0$ and $W^L\ne\omega_0^L$ (for example positive weights), the least
+$k$ with $(P_\omega-WI)D_\omega^k=0$ is again $\kJ$.
+
+(iii) \emph{$p=2$.} Oddness of $p$ is used only in Lemma~\ref{lem:lte}. For $p=2$ we have
+$L_1=1$ and $w=v_2(d-1)$. The lower bound uses only the last clause of Lemma~\ref{lem:lte}
+($b\le w$), which is trivial for $p=2$ ($d\equiv1\pmod{2^b}$, so $L_b=1$), and
+Proposition~\ref{prop:czero} holds for every prime; so $\kJ$ is a lower bound for $p=2$. If
+$d\equiv1\pmod4$, then $w\ge2$ and Lemma~\ref{lem:lte} holds verbatim, because for
+$x\equiv1\pmod4$ one has $v_2(x^n-1)=v_2(x-1)+v_2(n)$: for odd $n$ the quotient
+$(x^n-1)/(x-1)$ is a sum of $n$ odd terms, and $x+1\equiv2\pmod4$. So Theorems~\ref{thm:J}
+and~\ref{thm:jordan} hold for $p=2$ and $d\equiv1\pmod4$, and also for $p=2$ and $c\equiv0$. For
+$d\equiv3\pmod4$ the upper bound fails in general: $(p,a,d,m,c)=(2,3,3,2,1)$ has index
+$2>\kJ=1$, because $\ord_83=\ord_43$.
+\end{remark}
+
+\begin{conjecture}[Jordan exponents]\label{conj:en}
+Assume $s<a$. For $n\mid L$ let $v_n=\max\{v<a:\ n\mid L_{a-v}\}$. Then
+\[
+  \mu_n=\min\Bigl(\Bigl\lceil\frac{v_n+1}{e}\Bigr\rceil,\ 1+\Bigl\lfloor\frac{\max(0,\,w-1+s-(a-1-v_n))}{e}\Bigr\rfloor\Bigr).
+\]
+\end{conjecture}
+
+The conjecture was fitted to, and agrees with, all $9{,}327$ exponents in the $2{,}422$ certified
+minimal polynomials of Appendix~\ref{sec:checks} ($1{,}856$ parameter sets with $N\le125$, one or
+two weightings each). It is not proved. For $n=1$ we have $v_1=a-1$, and the formula gives
+$\kJ$; this special case is the following observation.
+
+\begin{observation}\label{obs:e1}
+In all $1{,}856$ parameter sets of Appendix~\ref{sec:checks} with a certified minimal polynomial,
+$\mu_1=\kJ$: a largest Jordan block belongs to the eigenvalue $1$.
+\end{observation}
+
+\section{Several contracting branches}\label{sec:multi}
+
+Let $q\ge1$ and
+\[
+ Pf(r)=\omega_0f(\lambda r)+\sum_{i=1}^q\omega_if(\lambda(m_ir+c_i)),
+\]
+with weights in a commutative ring, $p\mid m_i$, $e_i=\min(v_p(m_i),a)\ge1$ and
+$s_i=\min(v_p(c_i),a)$. Put $W=\sum_{i=0}^q\omega_i$ and $D=P^L-\omega_0^LI$. A generalized
+Collatz map with divisor $d$, $x\mapsto(m_ix+c_i)/d$ for $x\equiv i\pmod d$ ($m_0=1$, $c_0=0$),
+whose branches $i\ne0$ all have $p\mid m_i$, has residue chain $P/d$ modulo $p^a$ with $q=d-1$ and
+all weights $1$.
+
+\begin{proposition}\label{prop:multi}
+Assume
+\[
+ (\mathrm S)\qquad s_i<e_i+s_{i'}\quad\text{for all }i,i'\in\{1,\dots,q\}.
+\]
+Then $D(V_h)\subseteq V_{\nu^*(h)}$ with
+$\nu^*(h)=\max\bigl(0,\max_i(\min(h,w+s_i)-e_i)\bigr)$. Hence $(P-WI)D^{k^*}=0$, where $k^*$ is
+the least $k\ge1$ such that the $k$-fold iterate of $\nu^*$ sends $a$ to $0$.
+\end{proposition}
+
+\begin{proof}
+Both claims are polynomial identities in the weights with integer coefficients (test them on the
+indicator functions of the classes modulo $p^h$), so we may assume that the weights are
+indeterminates over $\Q$. Put $X^{(i)}_\gamma f(r)=f(m_ir+\gamma)$. As in \eqref{eq:product},
+$P=(\omega_0I+\sum_i\omega_iX^{(i)}_{c_i})M_\lambda$ and $M_\lambda X^{(i)}_\gamma=X^{(i)}_{d\gamma}M_\lambda$,
+so
+\[
+ P^L=\prod_{t<L}\Bigl(\omega_0I+\sum_i\omega_iX^{(i)}_{d^tc_i}\Bigr)
+ =\sum_{\mathbf i}\omega_0^{L-l}\,\omega_{\mathbf i}\,\Psi_{\mathbf i}(L),
+\]
+summed over words $\mathbf i=(i_1,\dots,i_l)\in\{1,\dots,q\}^l$, $l\ge0$, where
+$\omega_{\mathbf i}=\prod_k\omega_{i_k}$ and
+\[
+ \Psi_{\mathbf i}(t)=\sum_{0\le t_1<\dots<t_l<t}X^{(i_1)}_{d^{t_1}c_{i_1}}\cdots X^{(i_l)}_{d^{t_l}c_{i_l}}.
+\]
+The empty word gives $\omega_0^LI$, so $D$ is the sum over $l\ge1$. With
+$\mathbf i'=(i_1,\dots,i_{l-1})$ we have
+$\Psi_{\mathbf i}(t+1)=\Psi_{\mathbf i}(t)+\Psi_{\mathbf i'}(t)X^{(i_l)}_{d^tc_{i_l}}$, so
+\eqref{eq:telescope} holds with $\Psi_{\mathbf i},\Psi_{\mathbf i'},X^{(i_l)}$ in place of
+$\Psi_l,\Psi_{l-1},X$. Lemmas~\ref{lem:level} and~\ref{lem:sweep} hold for each branch, with
+$(e_i,s_i)$ in place of $(e,s)$.
+
+\emph{Depths.} Fix $g\in F_h$ and a word $\mathbf i$ of length $l\ge1$. Put $h_l=h$,
+$h_{k-1}=h_k-e_{i_k}$ and $b_k=h_k-s_{i_k}$ for $1\le k\le l$. The letter $i_l$ acts first, at
+level $h_l$ and depth $b_l$. By (S), $b_k-b_{k-1}=e_{i_k}+s_{i_{k-1}}-s_{i_k}\ge1$, so
+$b_1<b_2<\dots<b_l$.
+
+\emph{Periodicity.} We claim: if $b_1\ge w+1$, then
+$\Psi_{\mathbf i}(t+L_{b_l})g=\Psi_{\mathbf i}(t)g$ for all $t$. Induction on $l$. Put
+$\tau_0=L_{b_l-1}$, so $L_{b_l}=p\tau_0$ by Lemma~\ref{lem:lte}. For $l\ge2$ we have
+$h_{l-1}\ge h_1\ge b_1\ge2$, so $h>e_{i_l}$ and $X^{(i_l)}_\gamma g\in F_{h_{l-1}}$ by
+Lemma~\ref{lem:level}. The word $\mathbf i'$ acting on $F_{h_{l-1}}$ has depths
+$b_1,\dots,b_{l-1}$, so by induction $\Psi_{\mathbf i'}(\cdot)X^{(i_l)}_\gamma g$ has period
+$L_{b_{l-1}}$, which divides $\tau_0$ because $b_{l-1}\le b_l-1$. (This is the only use of (S).)
+For $l=1$ this periodicity is trivial. Lemma~\ref{lem:sweep} for branch $i_l$ at level $h$ applies
+since $b_l\ge w+1$, and the computation in the proof of Lemma~\ref{lem:period} gives the claim.
+
+\emph{Conclusion.} If $b_1\ge w+1$, then $\Psi_{\mathbf i}(L)g=\Psi_{\mathbf i}(0)g=0$, because
+$L_{b_l}\mid L$. Otherwise $b_1\le w$, and Lemma~\ref{lem:level} gives
+$\Psi_{\mathbf i}(L)g\in V_{h_0}$ with $h_0=h_1-e_{i_1}=b_1+s_{i_1}-e_{i_1}\le w+s_{i_1}-e_{i_1}$
+and $h_0\le h-e_{i_1}$; so $\Psi_{\mathbf i}(L)g\in V_{\nu^*(h)}$. Summing over words,
+$D(F_h)\subseteq V_{\nu^*(h)}$. As $\nu^*$ is non-decreasing and
+$D\one=(W^L-\omega_0^L)\one$, \eqref{eq:split} gives $D(V_h)\subseteq V_{\nu^*(h)}$. Since
+$\nu^*(h)\le h-\min_ie_i$, iterating reaches $V_0$, and $(P-WI)V_0=0$.
+\end{proof}
+
+This is only an upper bound, and (S) cannot be dropped: for $p=3$, $a=4$, $d\in\{4,5,7\}$
+and branches $(m_i,c_i)=(6,3),(3,1)$ or $(3,3),(3,2)$ (all weights $1$), $k^*=2$ but the
+exact index is $3$. The proof shows where it breaks: the word ``branch 2, then branch 1'' has two
+letters at the same depth. Moreover, the exact index is not a function of
+$(p,d,(e_i),(s_i),w)$:
+
+\begin{example}[Shift dependence]\label{ex:shift}
+Take $p=3$, $a=3$, $d=10$ (so $L=3$, $w=2$) and the branch $x\mapsto x/10$ together with
+nine branches $x\mapsto(3x+c_i)/10$, $i=1,\dots,9$, all weights $1$. Both choices below have
+$e_i=1$ and $s_i=0$, so (S) holds and $k^*=2$.
+For $(c_i)=(7,4,1,8,5,2,19,16,13)$ we have $3i+c_i\equiv0\pmod{10}$, so this is the residue chain
+of the genuine generalized Collatz map $x\mapsto x/10$ ($x\equiv0$), $x\mapsto(3x+c_i)/10$
+($x\equiv i\pmod{10}$); its operator is diagonalizable (index $1$). For
+$(c_i)=(19,7,2,11,11,13,4,16,11)$ the index is $2=k^*$; these shifts take the residue $1$ three
+times modulo $10$, so no assignment of them to the classes $i\bmod 10$ gives a generalized Collatz
+map.
+\end{example}
+
+\begin{question}
+Characterize the index of $(P-WI)(P^L-\omega_0^LI)^k$ for several contracting branches in
+terms of the shifts $c_i$, in particular for genuine generalized Collatz maps.
+\end{question}
+
+\section{Related work}\label{sec:related}
+
+\emph{Pratiher} \cite{Pra} studies the Collatz chain modulo $3^k$ (our $a$). He identifies its
+stationary law with the law of Tao's Syracuse random variable and gives a coupling bound and a
+recursion for it \cite[Prop.~4.2]{Pra}; computes its characteristic polynomial by block
+triangularization in the Fourier basis \cite[Thm.~5.1]{Pra}; remarks that the matrix is
+``highly non-normal'' \cite[Rem.~5.2]{Pra}; and proves mixing-time bounds of order $k$
+\cite[Thm.~5.3]{Pra}. In his question Q6 he notes that the same argument shows that the non-trivial
+eigenvalues have modulus $\tfrac12$ for the chains of the $qx+1$ maps.
+Proposition~\ref{prop:charpoly} extends his characteristic polynomial to all parameters. As of v8, an unrefereed preprint, he
+states no minimal polynomial, diagonalizability or identity for $P^L$.
+Corollary~\ref{cor:collatz} shows that the Collatz chain is non-normal yet diagonalizable.
+
+\emph{Tao.} Tao's Lemma~1.12 \cite{Tao} gives the recursion for the Syracuse law modulo
+$3^{n+1}$ through a geometric series over one period $2\cdot3^n$. In a comment of
+29 January 2020 on his blog post of 25 January 2020 \cite{TaoB}, Tao proved that the
+probabilities $\mathbb P(\mathrm{Syrac}(\Z/3^n)=b)$ are integer multiples of
+$1/(2^{2\cdot3^{n-1}}-1)$, i.e.\ the integrality in Corollary~\ref{cor:collatz}. The key step
+splits the sum into triples that sweep a fibre, using
+$2^{2\cdot3^{n-2}}\equiv1+3^{n-1}\pmod{3^n}$ (as printed in the comment, the powers of $3$ on
+the right are $3^{n-2}$ and $3^{n-1}$, an evident misprint); this is the mechanism of
+Lemma~\ref{lem:sweep} in the Collatz case, and we credit Tao for it. The operator identity, the general parameters, the
+defect $w$, the lower bound and the role of Wieferich primes do not appear there.
+
+\emph{The Matthews school.} Matthews--Watts \cite{MW84,MW85}, Leigh \cite{Lei},
+Buttsworth--Matthews \cite{BM} and Matthews' survey \cite{Mat} study the same matrices
+$Q_T(m)$ for generalized Collatz maps \cite{Lag85,Ven}. Their results concern ergodic and
+transient classes, primitivity, stationary vectors and Ces\`aro limits. On the side $p\mid d$,
+where the non-trivial spectrum is $0$, they have exact mixing: $Q(d^\alpha)^t=d^{-\alpha}\one\one^{\mathsf T}$
+for $t\ge\alpha$, stated in matrix form in \cite[\S4.2]{Mat} and equivalent to
+\cite[Lemma~5]{MW84} (see also \cite[eq.~(64)]{Lei}). This is the counterpart of
+Theorem~\ref{thm:J}. Matthews' closed form for $Q_T(3)^k$ \cite[Ex.~4.1]{Mat} implies the case
+$a=1$ of Corollary~\ref{cor:collatz}. Buttsworth--Matthews \cite[Lemma~3.4]{BM} is a period lemma
+for affine maps with all multipliers prime to the modulus, the case excluded here. In the texts
+we read we found no eigenvalue other than the Perron value, and no Jordan or minimal-polynomial
+statement. Recursions modulo $3^k$ for counting predecessors appear in
+\cite{AL,KL,Wir}; they concern the backward direction.
+
+\emph{Feix--Muriel--Rouet} \cite{FMR} prove a ``forgetting mechanism'': by Lagarias'
+annotation \cite{Lag}, certain $2^k\times2^k$ matrices satisfy $M_k^k=J$, the all-$2^{-k}$
+matrix. So $x^k(x-1)$ annihilates $M_k$; in our reconstruction of $M_k$ it is the minimal
+polynomial for $k\le6$. This is the $2$-adic, $p\mid d$ regime. Theorem~\ref{thm:J} is the
+$p\nmid d$ counterpart, where a cyclic part survives and the restart is exact only up to the term
+$2^{-L}I$. We could not read the full text of \cite{FMR}.
+
+\emph{Ayyer--Steinberg} \cite{AS} determine the spectrum of affine random walks
+$x\mapsto ax+b$ on finite rings and modules when $a$ and $b$ are sampled independently and
+the law of $b$ is constant on associates, and note that the transition matrix is
+diagonalizable for generic parameters. Our walk has correlated $(a,b)$, a non-unit
+multiplier, and a non-generic spectrum. Their method sees composition factors, hence
+spectra, but not Jordan blocks. The mixing-time literature on $x\mapsto a_nx+b_n$ with unit
+multipliers (Chung--Diaconis--Graham \cite{CDG}, Eberhard--Varj\'u \cite{EV}) is a different
+question. Non-diagonalizable Markov chains of algebraic origin are analysed in \cite{BDLT}.
+
+\emph{Gon\c{c}alves--Greenfeld--Madrid} \cite{GGM} extend Tao's almost-bounded-orbits theorem
+to generalized Collatz maps by Fourier decay of Syracuse-type random variables modulo
+$q^n$. No transfer-operator algebra or Jordan structure appears.
+
+\emph{Other.} Knauf \cite{Kna} exhibits non-semisimple Markov operators on $(\Z/n)^2$ from
+invertible $\mathrm{SL}_2(\Z)$ actions, with no contracting branch. Chang \cite{Cha} studies
+$2$-adic Syracuse transfer operators modulo $2^K$. Neither gives an index formula.
+
+\subsection*{Novelty} To our knowledge, none of the sources above states Theorem~\ref{thm:J}, its
+index formula, the restart identity for $a\ge2$, or Corollary~\ref{cor:wief}. We could not access
+the full text of \cite{FMR} or the relevant chapter of Steinberg's monograph \cite{Ste}.
+
+\section*{Acknowledgements and use of AI}
+This work was carried out with the assistance of large language model agents (Claude Fable~5.2
+from Anthropic, Gemini~4 Neon from Google, and GPT-6.2 Astra from OpenAI, via Codex),
+used under the author's direction for drafting proofs, writing the exact-arithmetic checkers,
+searching the literature and carrying out the independent re-derivations mentioned in the
+introduction. The author checked the arguments and is responsible for all content.
+
+\section*{Code and data availability}
+The checking scripts and their outputs are in the repository
+\url{https://github.com/isakruas/affine-walk-jordan-blocks}; an archived copy with a permanent
+identifier will accompany the published version.
+
+\appendix
+
+\section{Exact computations}\label{sec:checks}
+
+All computations use Python with exact integers or rationals; no floating-point value
+decides anything. The scripts and the certification data are in the accompanying repository
+(see ``Code and data availability''), directory \texttt{code}. Table~\ref{tab:checks} lists the
+independent checks. The certification covers $p=3$ ($a\le8$), $p=5$ ($a\le6$), $p=7$ ($a\le5$), $p=11,13$
+($a\le4$) and the Wieferich moduli $1093^2$, $3511^2$, all with $s<a$, with $\kJ$ from $1$ to $8$.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}p{3.9cm}p{7.0cm}r@{}}
+\toprule
+Script & Check & Result\\
+\midrule
+\texttt{certify.py} (A) & index via exact Fourier chains in $\Z[\Z/N]$ vs.\ $\kJ$ & $10{,}413/10{,}413$ cases\\
+\texttt{certify.py} (B) & full $N\times N$ integer matrix, $N\le2197$, several weights & $8{,}550$ runs\\
+\texttt{certify.py} (C) & certified minimal polynomial over $\Q$, $N\le125$; shape of Thm.~\ref{thm:jordan} & $1{,}856/1{,}856$ sets\\
+\texttt{check\_upper.py} & every lemma of \S\ref{sec:upper} separately, with negative controls & $271{,}411$ checks\\
+\texttt{independent\_upper.py} & independent re-derivation; index $=\kJ$ directly & $2{,}124$ sets\\
+\texttt{check\_lower.py} & witness of Thm.~\ref{thm:witness}; direct brute force & $6{,}832$; $6{,}806$ cases\\
+\texttt{independent\_lower.py} & independent re-derivation; random and hidden cases & $1{,}092$ cases\\
+\texttt{verify.py} & index (including $c\equiv0$ and $p=2$), witness, char.\ polynomial (also weighted), Collatz restart and Syracuse law, weights, \S\ref{sec:multi} & all pass\\
+\texttt{literature\_checks.py} & Matthews' matrix and closed form; restart for $a\le4$; FMR chain, $k\le6$ & all pass\\
+\bottomrule
+\end{tabular}
+\caption{Exact checks. Every count (cases, runs, sets or checks, as labelled) has zero failures.}\label{tab:checks}
+\end{table}
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lrrrrrrc@{}}
+\toprule
+$(p,a,d,m,c)$ & $L$ & $L_1$ & $w$ & $e$ & $s$ & $\kJ$ & exact index\\
+\midrule
+$(3,a,2,3,1)$, $a\le8$ & $2\cdot3^{a-1}$ & $2$ & $1$ & $1$ & $0$ & $1$ & $1$\\
+$(3,2,8,3,1)$ & $2$ & $2$ & $2$ & $1$ & $0$ & $2$ & $2$\\
+$(3,2,8,0,3)$ & $2$ & $2$ & $2$ & $2$ & $1$ & $1$ & $1$\\
+$(3,4,26,3,1)$ & $6$ & $2$ & $3$ & $1$ & $0$ & $3$ & $3$\\
+$(3,4,26,9,1)$ & $6$ & $2$ & $3$ & $2$ & $0$ & $2$ & $2$\\
+$(3,4,2,3,27)$ & $54$ & $2$ & $1$ & $1$ & $3$ & $4$ & $4$\\
+$(3,7,80,3,1)$ & $54$ & $2$ & $4$ & $1$ & $0$ & $4$ & $4$\\
+$(3,7,2,3,81)$ & $1458$ & $2$ & $1$ & $1$ & $4$ & $5$ & $5$\\
+$(3,7,730,3,9)$ & $3$ & $1$ & $6$ & $1$ & $2$ & $7$ & $7$\\
+$(5,5,126,5,5)$ & $25$ & $1$ & $3$ & $1$ & $1$ & $4$ & $4$\\
+$(7,4,18,49,1)$ & $21$ & $3$ & $3$ & $2$ & $0$ & $2$ & $2$\\
+$(1093,2,2,1093,1)$ & $364$ & $364$ & $2$ & $1$ & $0$ & $2$ & $2$\\
+$(1093,2,3,1093,1093)$ & $7651$ & $7$ & $1$ & $1$ & $1$ & $2$ & $2$\\
+$(3511,2,2,3511,1)$ & $1755$ & $1755$ & $2$ & $1$ & $0$ & $2$ & $2$\\
+\bottomrule
+\end{tabular}
+\caption{Sample cases. ``Exact index'' is the certified value from \texttt{certify.py}. Rows with
+$d=2$ and $m+c$ even are residue chains of generalized Collatz maps; the others are affine random
+walks.}\label{tab:cases}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{AL} D.~Applegate and J.~C.~Lagarias, \emph{Density bounds for the $3x+1$ problem.~II.
+  Krasikov inequalities}, Math.\ Comp.\ \textbf{64} (1995), 427--438.
+\bibitem{AS} A.~Ayyer and B.~Steinberg, \emph{Random walks on rings and modules},
+  Algebr.\ Comb.\ \textbf{3} (2020), no.~2, 309--329; doi:10.5802/alco.94.
+\bibitem{Bee} N.~G.~W.~H.~Beeger, \emph{On a new case of the congruence
+  $2^{p-1}\equiv1\pmod{p^2}$}, Messenger of Math.\ (2) \textbf{51} (1922), 149--150.
+\bibitem{BDLT} G.~Benkart, P.~Diaconis, M.~W.~Liebeck and P.~H.~Tiep, \emph{Tensor product
+  Markov chains}, J.\ Algebra \textbf{561} (2020), 17--83; doi:10.1016/j.jalgebra.2019.10.038.
+\bibitem{BM} R.~N.~Buttsworth and K.~R.~Matthews, \emph{On some Markov matrices arising from
+  the generalized Collatz mapping}, Acta Arith.\ \textbf{55} (1990), 43--57.
+\bibitem{Cha} E.~Y.~Chang, \emph{Exploring Collatz dynamics with human-LLM collaboration},
+  arXiv:2603.11066v6, 2026.
+\bibitem{CDG} F.~R.~K.~Chung, P.~Diaconis and R.~L.~Graham, \emph{Random walks arising in
+  random number generation}, Ann.\ Probab.\ \textbf{15} (1987), 1148--1165.
+\bibitem{DK} F.~G.~Dorais and D.~Klyve, \emph{A Wieferich prime search up to
+  $6.7\times10^{15}$}, J.\ Integer Seq.\ \textbf{14} (2011), Article 11.9.2.
+\bibitem{EV} S.~Eberhard and P.~P.~Varj\'u, \emph{Mixing time of the Chung--Diaconis--Graham
+  random process}, Probab.\ Theory Related Fields \textbf{179} (2021), 317--344;
+  doi:10.1007/s00440-020-01009-1.
+\bibitem{FMR} M.~R.~Feix, A.~Muriel and J.-L.~Rouet, \emph{Statistical properties of an
+  iterated arithmetic mapping}, J.\ Stat.\ Phys.\ \textbf{76} (1994), 725--741.
+\bibitem{GGM} F.~Gon\c{c}alves, R.~Greenfeld and J.~Madrid, \emph{Generalized Collatz maps
+  with almost bounded orbits}, Indiana Univ.\ Math.\ J.\ \textbf{74} (2025), no.~1, 1--46;
+  doi:10.1512/iumj.2025.74.60034.
+\bibitem{IR} K.~Ireland and M.~Rosen, \emph{A Classical Introduction to Modern Number Theory},
+  2nd ed., Grad.\ Texts in Math.\ \textbf{84}, Springer, 1990.
+\bibitem{Kna} A.~Knauf, \emph{The spectrum of an adelic Markov operator}, Indiana Univ.\ Math.\
+  J.\ \textbf{64} (2015), no.~5, 1465--1512; doi:10.1512/iumj.2015.64.5655.
+\bibitem{KL} I.~Krasikov and J.~C.~Lagarias, \emph{Bounds for the $3x+1$ problem using
+  difference inequalities}, Acta Arith.\ \textbf{109} (2003), 237--258.
+\bibitem{Lag85} J.~C.~Lagarias, \emph{The $3x+1$ problem and its generalizations}, Amer.\ Math.\
+  Monthly \textbf{92} (1985), 3--23.
+\bibitem{Lag} J.~C.~Lagarias, \emph{The $3x+1$ problem: an annotated bibliography
+  (1963--1999) (sorted by author)}, arXiv:math/0309224.
+\bibitem{Lei} G.~M.~Leigh, \emph{A Markov process underlying the generalized Syracuse
+  algorithm}, Acta Arith.\ \textbf{46} (1986), 125--143.
+\bibitem{Mat} K.~R.~Matthews, \emph{Generalized $3x+1$ mappings: Markov chains and ergodic
+  theory}, in: J.~C.~Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem},
+  Amer.\ Math.\ Soc., Providence, RI, 2010, 79--103.
+\bibitem{MW84} K.~R.~Matthews and A.~M.~Watts, \emph{A generalization of Hasse's
+  generalization of the Syracuse algorithm}, Acta Arith.\ \textbf{43} (1984), 167--175.
+\bibitem{MW85} K.~R.~Matthews and A.~M.~Watts, \emph{A Markov approach to the generalized
+  Syracuse algorithm}, Acta Arith.\ \textbf{45} (1985), 29--42.
+\bibitem{Mei} W.~Meissner, \emph{\"Uber die Teilbarkeit von $2^p-2$ durch das Quadrat der
+  Primzahl $p=1093$}, Sitzungsber.\ K\"onigl.\ Preu\ss.\ Akad.\ Wiss.\ Berlin (1913), 663--667.
+\bibitem{Pra} S.~Pratiher, \emph{Residue automata modulo $3^k$, Syracuse random variables,
+  and terminal-branch bias in Collatz trajectories}, arXiv:1608.03600v8 [math.GM], 2026
+  (unrefereed preprint).
+\bibitem{Ste} B.~Steinberg, \emph{Representation Theory of Finite Monoids}, Universitext,
+  Springer, 2016.
+\bibitem{Tao} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded
+  values}, Forum Math.\ Pi \textbf{10} (2022), e12; arXiv:1909.03562.
+\bibitem{TaoB} T.~Tao, \emph{Equidistribution of Syracuse random variables and density of
+  Collatz preimages}, blog post, 25 January 2020, with the author's comment of
+  29 January 2020, \url{https://terrytao.wordpress.com/2020/01/25/equidistribution-of-syracuse-random-variables-and-density-of-collatz-preimages/}.
+\bibitem{Ven} G.~Venturini, \emph{Iterates of number theoretic functions with periodic rational
+  coefficients (generalization of the $3x+1$ problem)}, Stud.\ Appl.\ Math.\ \textbf{86} (1992),
+  185--218.
+\bibitem{Wir} G.~J.~Wirsching, \emph{The Dynamical System Generated by the $3n+1$ Function},
+  Lecture Notes in Math.\ \textbf{1681}, Springer, 1998.
+\end{thebibliography}
+
+\end{document}

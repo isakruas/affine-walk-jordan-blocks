@@ -1,0 +1,30 @@
+10413 cases, 12 processes
+  1000/10413 done, 97s
+  2000/10413 done, 154s
+  3000/10413 done, 172s
+  4000/10413 done, 182s
+  5000/10413 done, 187s
+  6000/10413 done, 191s
+  7000/10413 done, 193s
+  8000/10413 done, 195s
+  9000/10413 done, 196s
+  10000/10413 done, 197s
+
+=== SUMMARY (wall 198s, cpu 2091s) ===
+cases: 10413  errors: 0
+cases per (p,a): {(3, 1): 4, (3, 2): 73, (3, 3): 301, (3, 4): 509, (3, 5): 650, (3, 6): 793, (3, 7): 944, (3, 8): 144, (5, 1): 4, (5, 2): 144, (5, 3): 450, (5, 4): 864, (5, 5): 156, (5, 6): 180, (7, 1): 6, (7, 2): 192, (7, 3): 750, (7, 4): 1188, (7, 5): 207, (11, 1): 16, (11, 2): 144, (11, 3): 781, (11, 4): 182, (13, 1): 20, (13, 2): 312, (13, 3): 1140, (13, 4): 252, (1093, 2): 5, (3511, 2): 2}
+k distribution: {1: 3581, 2: 3924, 3: 1741, 4: 704, 5: 227, 6: 145, 7: 79, 8: 12}
+Method A vs formula: agree 10413 disagree 0
+Method B (brute, full matrix) runs: 8550  disagreements with A: 0
+Method A weighted runs: 26110  disagreements: 0
+Method C (certified minpoly) cases: 1856  failures: 0  weight-dependent exponent pattern: 0
+wrote certify_results.json
+corollary (i) 'k=1 iff w+s<=e': cases 10413 violations 240 | all with e == a: True
+corrected 'k=1 iff e>=a or w+s<=e': violations 0
+  e.g. p=3 a=2 d=1 m=0 c=3 e=2 w=2 s=1 k=1
+  e.g. p=3 a=2 d=1 m=0 c=6 e=2 w=2 s=1 k=1
+  e.g. p=3 a=2 d=8 m=0 c=3 e=2 w=2 s=1 k=1
+  e.g. p=3 a=2 d=8 m=0 c=6 e=2 w=2 s=1 k=1
+  e.g. p=3 a=3 d=1 m=0 c=3 e=3 w=3 s=1 k=1
+certified minpolys: cases 1856 | shape (x-W) prod_{n|L} Phi_n^{e_n}, every n|L present, e_1 = max e_n = k: 1856 of 1856
+conjectural e_n formula: tested 9327 exponents, mismatches 0
